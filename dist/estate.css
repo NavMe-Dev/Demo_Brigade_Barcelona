@@ -19,8 +19,15 @@ body {
   inset: 0;
 }
 #estateScene {
-  background: radial-gradient(ellipse at 75% 35%, #465654, #243336 75%);
+  background: #394e50 url('assets/showcase/poster-desktop.webp') center/cover no-repeat;
 }
+.estate-loading-note{position:absolute;right:3.6vw;top:220px;z-index:3;display:flex;align-items:center;gap:12px;max-width:min(300px,45vw);padding:12px 15px;border:1px solid #fff6dc70;border-radius:8px;background:#182724d9;color:#fff7e8;font:600 12px/1.4 system-ui;box-shadow:0 8px 28px #0b181b40;pointer-events:none;transition:opacity .3s ease}
+.estate-loading-note small{display:block;margin-top:2px;color:#e2d4bb;font-size:11px;font-weight:400}
+.estate-loading-spinner{width:18px;height:18px;flex:none;border:2px solid #e5d2a766;border-top-color:#f7e3b4;border-radius:50%;animation:estate-spin .9s linear infinite}
+@keyframes estate-spin{to{transform:rotate(360deg)}}
+#estateScene:has(.estate-canvas-ready) .estate-loading-note,#estateScene.estate-rendering-fallback .estate-loading-note{opacity:0;visibility:hidden}
+@media(max-width:680px){#estateScene{background-image:url('assets/showcase/poster-mobile.webp')}.estate-loading-note{top:212px;left:20px;right:auto;max-width:calc(100vw - 40px)}}
+@media(prefers-reduced-motion:reduce){.estate-loading-spinner{animation:none}}
 #estateScene.estate-rendering-fallback {
   background: #394e50 url('assets/showcase/poster-desktop.webp') center/cover no-repeat;
 }
@@ -1161,3 +1168,27 @@ body[data-section=neighbourhood] #sceneQualification,body[data-section=neighbour
 .neighbourhood-map-popup .neighbourhood-destination p{margin:8px 0;font-size:12px;line-height:1.4}
 .neighbourhood-map-popup .neighbourhood-close{width:30px;height:30px}
 @media(max-width:900px){.neighbourhood-map-popup{width:min(260px,calc(100vw - 24px));max-height:min(34dvh,280px)}.neighbourhood-map-popup .neighbourhood-destination{padding:11px 13px;max-height:min(34dvh,280px)}.neighbourhood-map-popup .neighbourhood-destination h3{font-size:17px}}
+.estate-sheet-handle{display:none}
+body[data-section=neighbourhood] .estate-sheet-handle{display:none}
+@media(max-width:900px){
+ .estate-sheet-handle{display:flex;align-items:center;justify-content:center;width:100%;height:24px;border:0;background:transparent;touch-action:none;cursor:ns-resize}
+ .estate-sheet-handle span{width:42px;height:4px;border-radius:99px;background:#9d8b7d}
+ .estate-panel:not(.layout-info){transition:max-height .25s ease;overscroll-behavior:contain}
+ .estate-panel[data-mobile-sheet=expanded]:not(.layout-info),body[data-section=neighbourhood] #estatePanel[data-neighbourhood-sheet=expanded]:not(.layout-info){max-height:min(76dvh,calc(100dvh - 120px))}
+ #experienceDock{max-width:calc(100vw - 20px);scroll-snap-type:x proximity;overscroll-behavior-x:contain}
+ #experienceDock button{flex:none;min-height:44px;scroll-snap-align:start}
+ .estate-nav-dialog{max-width:calc(100vw - 20px);max-height:calc(100dvh - 24px);overflow:auto}
+}
+@media(max-width:680px){
+ .header,body.exploring .header{left:max(10px,env(safe-area-inset-left));right:max(10px,env(safe-area-inset-right));width:auto;min-width:0}
+ .header-actions{min-width:0;flex:none}
+ .enquire-link{min-height:40px}
+ .estate-panel:not(.layout-info),.estate-panel.layout-info{bottom:calc(86px + env(safe-area-inset-bottom));max-height:min(45dvh,calc(100dvh - 160px));min-width:0}
+ .estate-panel[data-mobile-sheet=expanded]:not(.layout-info),body[data-section=neighbourhood] #estatePanel[data-neighbourhood-sheet=expanded]:not(.layout-info){max-height:min(76dvh,calc(100dvh - 120px))}
+ #experienceDock{left:10px;right:10px;bottom:calc(20px + env(safe-area-inset-bottom));width:calc(100vw - 20px)}
+ .estate-orbit-tools{right:max(10px,env(safe-area-inset-right))}
+ .estate-plan-dialog,.plan-dialog{max-width:calc(100vw - 20px)}
+}
+@media(max-width:380px){.brochure-logo img{height:37px}.header-actions{gap:5px}.enquire-link{padding:8px}.estate-menu{min-width:48px;padding:0 7px}}
+@media(max-height:530px) and (orientation:landscape) and (max-width:900px){.estate-panel:not(.layout-info){top:56px;bottom:64px;left:10px;right:auto;width:min(290px,42vw);max-height:calc(100dvh - 120px)}#experienceDock{bottom:8px;max-width:calc(100vw - 20px)}.estate-sheet-handle{height:18px}}
+@media(prefers-reduced-motion:reduce){.estate-panel:not(.layout-info){transition:none}}

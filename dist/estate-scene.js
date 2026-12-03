@@ -1036,10 +1036,10 @@ export async function initScene(handlers) {
       callbacks.fallback('3D paused · exterior rendering');
     });
     await goView(cameraKey, 0);
-    if(section === 'overview' && !reduced()) await landscape.prepareArrival?.(camera,innerHeight*renderer.getPixelRatio());
     setSection(section);
     highlight(wing, level);
     frameId = requestAnimationFrame(draw);
+    if(section === 'overview' && !reduced()) landscape.prepareArrival?.(camera,innerHeight*renderer.getPixelRatio())?.catch(()=>{});
     addEventListener('resize', projection);
     document.addEventListener('visibilitychange', resetFrameClock);
     addEventListener('pagehide', (event) => {

@@ -318,6 +318,12 @@ $('mapCreditsButton').onclick=()=>$('mapCreditsDialog').showModal();
 $('closeMapCredits').onclick=()=>$('mapCreditsDialog').close();
 for(const b of document.querySelectorAll('[data-section]'))b.onclick=()=>navigate(b.dataset.section);
 $('panelClose').onclick=()=>{panelVisible(false);$('reopenPanel').focus();};$('reopenPanel').onclick=()=>{detailsVisible(false);panelVisible(true);};
+const sheetHandle=$('estateSheetHandle');
+function setSheetSize(size){if(innerWidth>900)return;const key=section==='neighbourhood'?'neighbourhoodSheet':'mobileSheet';shell.dataset[key]=size;sheetHandle.setAttribute('aria-expanded',String(size==='expanded'));sheetHandle.setAttribute('aria-label',size==='expanded'?'Collapse panel':'Expand panel');}
+sheetHandle.onclick=()=>setSheetSize(shell.dataset[section==='neighbourhood'?'neighbourhoodSheet':'mobileSheet']==='expanded'?'partial':'expanded');
+let sheetStartY=0;
+sheetHandle.addEventListener('touchstart',event=>{sheetStartY=event.touches[0].clientY},{passive:true});
+sheetHandle.addEventListener('touchend',event=>{const movement=event.changedTouches[0].clientY-sheetStartY;if(Math.abs(movement)>30)setSheetSize(movement<0?'expanded':'partial')},{passive:true});
 $('showLayout').onclick=()=>detailsVisible(true);
 $('estateLight').onclick=()=>{$('lightingSheet').hidden=!$('lightingSheet').hidden;};
 for(const v of lightingModes){const b=action(v==='day'?'Daylight':v==='sunset'?'Golden hour':v[0].toUpperCase()+v.slice(1),()=>{setMood(v);$('lightingSheet').hidden=true;});b.dataset.mood=v;$('estateMoods').append(b);}

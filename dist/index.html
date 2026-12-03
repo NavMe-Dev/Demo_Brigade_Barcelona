@@ -15,7 +15,7 @@
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to experience</a>
-  <div id="estateScene" aria-label="Interactive exterior concept"><div id="estateCanvas"></div><div class="estate-shade"></div><div id="scenePins"></div></div>
+  <div id="estateScene" aria-label="Interactive exterior concept"><div id="estateCanvas"></div><div class="estate-shade"></div><div class="estate-loading-note" role="status" aria-live="polite"><span class="estate-loading-spinner" aria-hidden="true"></span><span>Preparing your 3D experience…<small>The building will appear shortly.</small></span></div><div id="scenePins"></div></div>
   <div id="sceneDissolve"></div>
   <div id="scene" aria-label="Interactive apartment model"></div>
   <div id="renderFallback" class="render-fallback hidden"><img id="fallbackRender" src="assets/apartment-a3-thumbnail.webp" alt="Rendered apartment concept"><p id="fallbackLabel">Rendered overview</p></div>
@@ -56,6 +56,7 @@
       <button id="showLayout" class="estate-reopen details-reopen" hidden>Apartment details</button>
       <button id="skipApproach" class="estate-reopen skip-approach" hidden>Skip animation</button>
       <aside id="estatePanel" class="estate-panel" hidden aria-labelledby="estatePanelTitle">
+        <button id="estateSheetHandle" class="estate-sheet-handle" type="button" aria-label="Expand panel" aria-expanded="false"><span></span></button>
         <div class="panel-top"><div><p class="estate-kicker" id="estatePanelKicker"></p><h2 id="estatePanelTitle"></h2></div><button id="panelClose" class="plain-icon" aria-label="Collapse panel"><span data-icon="close"></span></button></div>
         <div id="estatePanelContent"></div>
       </aside>
