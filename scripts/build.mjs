@@ -7,6 +7,12 @@ const page = await readFile(new URL('index.html', root), 'utf8');
 if (!page.includes('<!--APP_BASE-->')) throw Error('Missing static route base marker');
 await mkdir(new URL('experience/', root), {recursive: true});
 await writeFile(new URL('experience/index.html', root), page.replace('<!--APP_BASE-->', '<base href="../">'));
+const adminPage=await readFile(new URL('admin/index.html',root),'utf8');
+for(const route of ['', 'sales','marketing','apartments','amenities','neighbourhood','international','leads','reports']){
+  const directory=new URL('admin/analytics/'+(route?route+'/':''),root);
+  await mkdir(directory,{recursive:true});
+  await writeFile(new URL('index.html',directory),adminPage);
+}
 
 const source = await json('assets/brochure-manifest.json');
 const layouts = [];

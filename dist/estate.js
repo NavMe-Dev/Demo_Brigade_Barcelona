@@ -313,6 +313,7 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
 $('estateMenu').onclick=()=>$('estateNavDialog').showModal();
 for(const [key,name] of Object.entries(names))$('estateNavDialog').querySelector('nav').append(action(name,()=>navigate(key)));
 $('previewInfo').onclick=()=>{$('estateNavDialog').close();$('aboutDialog').showModal();};
+$('menuMapSources').onclick=()=>{$('estateNavDialog').close();$('mapCreditsDialog').showModal();};
 $('mapCreditsButton').onclick=()=>$('mapCreditsDialog').showModal();
 $('closeMapCredits').onclick=()=>$('mapCreditsDialog').close();
 for(const b of document.querySelectorAll('[data-section]'))b.onclick=()=>navigate(b.dataset.section);
