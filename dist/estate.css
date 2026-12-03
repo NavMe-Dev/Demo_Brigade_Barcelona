@@ -1058,6 +1058,9 @@ body[data-section=neighbourhood] #estatePanel input[type=search]{min-width:0;wid
 .neighbourhood-markers{position:absolute;inset:0;pointer-events:none}
 .neighbourhood-markers>button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff4e2;border-radius:999px;min-width:32px;min-height:32px;padding:3px 6px;background:var(--poi);color:white;font:700 13px system-ui;box-shadow:0 2px 8px #33201785;white-space:nowrap}
 .neighbourhood-markers>button:hover,.neighbourhood-markers>button:focus-visible,.neighbourhood-markers>button.selected{z-index:1;outline:2px solid #d8a45d;outline-offset:2px}
+.neighbourhood-markers>button.neighbourhood-cluster{background:#613631;border-color:#f2d7bd;font:700 23px/1 Georgia,serif;letter-spacing:-2px;padding:0 5px 7px}
+.neighbourhood-marker-key{display:flex;align-items:center;gap:7px;margin:4px 0 12px;color:#735d53;font-size:11px;line-height:1.3}
+.neighbourhood-marker-key span{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;flex:none;border:1px solid #f2d7bd;border-radius:50%;background:#613631;color:#fff;font:700 17px/1 Georgia,serif;letter-spacing:-1px;padding-bottom:5px}
 @media(max-width:900px){
  body[data-section=neighbourhood] #estatePanel:not(.layout-info){left:10px;right:10px;bottom:86px;top:auto;width:auto;max-height:34dvh}
  body[data-section=neighbourhood] #estatePanel[data-neighbourhood-sheet=expanded]:not(.layout-info){max-height:66dvh}

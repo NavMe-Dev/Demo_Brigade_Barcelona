@@ -83,6 +83,7 @@ export function makeLayer(context,origin,onSelect) {
         overlay.append(b);buttons.set(key,b);
       }
       b.ariaLabel=label;b.title=label;b.textContent=icon;b.onclick=handler;
+      b.classList.toggle('neighbourhood-cluster',key.startsWith('cluster:'));
       b.style.setProperty('--poi',color);b.style.left=xy[0]+'px';b.style.top=xy[1]+'px';
       b.classList.toggle('selected',selected);
     }
@@ -129,7 +130,7 @@ export function makeLayer(context,origin,onSelect) {
       placed.push(xy);
       const theme=categories[p.category];
       if(cluster.length===1)pin(p.id,p.name,theme[1],xy,()=>onSelect(p),theme[2]);
-      else pin('cluster:'+p.id,cluster.length+' destinations',cluster.length,xy,()=>{
+      else pin('cluster:'+p.id,cluster.length+' nearby places · select to zoom in','⋯',xy,()=>{
         const coords=cluster.map(item=>position(item.p));
         const middle=coords.reduce(([x,z],[u,v])=>[x+u/coords.length,z+v/coords.length],[0,0]);
         const span=Math.max(160,...coords.map(([x,z])=>Math.hypot(x-middle[0],z-middle[1])));

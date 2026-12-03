@@ -23,6 +23,10 @@ const saveSet=(key,value)=>{try{localStorage.setItem('bb-near-'+key,JSON.stringi
 export async function mountNeighbourhood({host,site,origin,poi,radius,returnHome,signal,changeLink}) {
   try{localStorage.removeItem('bb-near-consent');localStorage.removeItem('bb-near-visitor');sessionStorage.removeItem('bb-near-session');}catch{}
   host.append(el('p','Discover everything around your future home.','panel-copy'));
+  const markerKey=el('p',null,'neighbourhood-marker-key');
+  const markerSymbol=el('span','⋯');markerSymbol.setAttribute('aria-hidden','true');
+  markerKey.append(markerSymbol,document.createTextNode('Grouped places · select to zoom in'));
+  host.append(markerKey);
   let layer;
   const back=button('Return to Property',returnHome,'neighbourhood-home');back.setAttribute('aria-label','Return to Property');
   const tools=el('div',null,'neighbourhood-panel-tools');

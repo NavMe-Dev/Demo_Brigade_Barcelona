@@ -44,7 +44,7 @@ const groups=[
     ['Search destinations','Find a place by name, category or address.','Enter a search term in Find a destination.','neighbourhood','.neighbourhood-filters input[type="search"]',true],
     ['Category filters','Choose any mix of parent categories and subcategories.','Open the single category dropdown; selections update the map immediately.','neighbourhood','.neighbourhood-category-dropdown',true],
     ['Discovery radius','Set how far from the property to search.','Choose a radius in kilometres under Discovery radius.','neighbourhood','.neighbourhood-radius-buttons',true],
-    ['Nearby destinations','Select a listed destination or a map marker.','Choose a result to focus the map and open its information popup.','neighbourhood','.neighbourhood-results',true],
+    ['Nearby destinations','Select a listed destination or a map marker.','Choose a result to open its popup. The three-dot markers group nearby places; select one to zoom in.','neighbourhood','.neighbourhood-results',true],
     ['Destination popup','Read the destination details directly on the map.','Select a destination; close the popup when finished.','neighbourhood','.neighbourhood-markers',false],
     ['Return to Property','Bring the camera back to Brigade Barcelona.','Choose Return to Property in the Neighbourhood panel.','neighbourhood','.neighbourhood-home',true],
   ]],
