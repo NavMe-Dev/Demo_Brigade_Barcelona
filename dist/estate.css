@@ -19,15 +19,8 @@ body {
   inset: 0;
 }
 #estateScene {
-  background: #394e50 url('assets/showcase/poster-desktop.webp') center/cover no-repeat;
+  background: radial-gradient(ellipse at 75% 35%, #465654, #243336 75%);
 }
-.estate-loading-note{position:absolute;right:3.6vw;top:220px;z-index:3;display:flex;align-items:center;gap:12px;max-width:min(300px,45vw);padding:12px 15px;border:1px solid #fff6dc70;border-radius:8px;background:#182724d9;color:#fff7e8;font:600 12px/1.4 system-ui;box-shadow:0 8px 28px #0b181b40;pointer-events:none;transition:opacity .3s ease}
-.estate-loading-note small{display:block;margin-top:2px;color:#e2d4bb;font-size:11px;font-weight:400}
-.estate-loading-spinner{width:18px;height:18px;flex:none;border:2px solid #e5d2a766;border-top-color:#f7e3b4;border-radius:50%;animation:estate-spin .9s linear infinite}
-@keyframes estate-spin{to{transform:rotate(360deg)}}
-#estateScene:has(.estate-canvas-ready) .estate-loading-note,#estateScene.estate-rendering-fallback .estate-loading-note{opacity:0;visibility:hidden}
-@media(max-width:680px){#estateScene{background-image:url('assets/showcase/poster-mobile.webp')}.estate-loading-note{top:212px;left:20px;right:auto;max-width:calc(100vw - 40px)}}
-@media(prefers-reduced-motion:reduce){.estate-loading-spinner{animation:none}}
 #estateScene.estate-rendering-fallback {
   background: #394e50 url('assets/showcase/poster-desktop.webp') center/cover no-repeat;
 }
