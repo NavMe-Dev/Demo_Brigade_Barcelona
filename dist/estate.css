@@ -201,11 +201,6 @@ body.exploring .header-actions {
   text-transform: uppercase;
   color: #e6cfac;
 }
-.estate-kicker > span:empty {
-  height: 1px;
-  width: 29px;
-  background: currentColor;
-}
 .estate-hero h1 {
   font:
     400 clamp(4rem, 6.8vw, 7.8rem) / 0.96 Georgia,
