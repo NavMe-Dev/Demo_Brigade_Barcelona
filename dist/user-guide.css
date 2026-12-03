@@ -16,3 +16,6 @@
 .guide-show{min-width:74px;min-height:38px}
 @media(max-width:700px){.guide-catalogue>.guide-search{width:calc(100% - 34px);margin:8px 17px 12px}.guide-catalogue-head{padding-top:18px;padding-bottom:8px}.guide-catalogue-body{padding-top:0;padding-bottom:14px}.guide-group{padding:16px 0 6px}.guide-group h3{font-size:18px}.guide-feature{gap:10px;padding:12px 0}.guide-feature strong{font-size:13px}.guide-feature p{font-size:12px}.guide-feature small{font-size:11px}.guide-show{min-width:66px}}
 .guide-catalogue>.guide-catalogue-body{flex:1 1 auto;min-height:0;overflow-y:auto}
+.guide-welcome{width:min(520px,calc(100vw - 28px));padding-right:62px}
+.guide-welcome>.guide-close{position:absolute;top:20px;right:20px;display:grid;place-items:center;cursor:pointer}
+@media(max-width:700px){.guide-welcome{padding-right:57px}.guide-welcome>.guide-close{top:17px;right:17px}}
