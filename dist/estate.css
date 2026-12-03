@@ -4,6 +4,7 @@
   --paper: #f6f3ea;
   --line: rgba(91, 88, 71, 0.2);
 }
+.user-guide-entry{display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 10px;border:1px solid #fff9;border-radius:5px;background:#ffffff14;color:inherit;font-size:12px;font-weight:600;white-space:nowrap}.user-guide-entry:hover{background:#ffffff2a}body.exploring .user-guide-entry{border-color:#cbbdb0;background:#fffaf4;color:#572026}@media(max-width:1100px){.user-guide-entry{display:none}}
 [hidden] {
   display: none !important;
 }

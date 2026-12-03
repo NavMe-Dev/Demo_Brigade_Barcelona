@@ -85,7 +85,9 @@ function syncIntroControl(){
  icons(control);
 }
 function setIntroPlaying(playing){
+ const finished=introPlaying&&!playing;
  introPlaying=playing;syncIntroControl();showExteriorStatus();
+ if(finished)setTimeout(()=>{if(live&&section==='overview'&&!isInside())import('./user-guide.js').then(module=>module.suggestGuide(guideAPI)).catch(()=>{});},900);
 }
 function setMood(value,write=true){
  mood=lightingModes.includes(value)?value:'day';site.setMood(mood);
@@ -311,6 +313,33 @@ matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',()=>{
  syncIntroControl();
 });
 $('estateMenu').onclick=()=>$('estateNavDialog').showModal();
+const guideAPI={
+ current:()=>isInside()?'interior':section,
+ capture:()=>({section,inside:isInside(),design:selected}),
+ navigate:async next=>{
+  if(next==='interior'){await openDesign(selected||'A3','dollhouse',null,{push:false});return;}
+  if(isInside()){
+   const exited=new Promise(resolve=>window.addEventListener('brigade:interior-exit',resolve,{once:true}));
+   navigate(next,{push:false,motion:false,write:false});
+   await Promise.race([exited,delay(5000)]);
+  }else navigate(next,{push:false,motion:false,write:false});
+  if(next==='towers'&&shell.hidden)panelVisible(true);
+ },
+ prepare:item=>{
+  if(item.scene==='apartments'&&item.selector.startsWith('#layoutInfo'))detailsVisible(true);
+  if(item.scene==='interior'&&$('propertyCard').classList.contains('collapsed'))$('cardToggle').click();
+  if(item.scene==='neighbourhood'&&innerWidth<=900&&shell.dataset.neighbourhoodSheet!=='expanded')shell.dataset.neighbourhoodSheet='expanded';
+ },
+ restore:saved=>{
+  if(!saved)return;
+  if(saved.inside){openDesign(saved.design||'A3','dollhouse',null,{push:false});return;}
+  if(isInside())navigate(saved.section,{push:false,motion:false,write:false});
+  else navigate(saved.section,{push:false,motion:false,write:false});
+ },
+};
+const showUserGuide=()=>{import('./user-guide.js').then(module=>module.openGuide(guideAPI)).catch(error=>console.error('User Guide unavailable',error));};
+$('userGuideButton').onclick=showUserGuide;
+$('menuUserGuide').onclick=()=>{$('estateNavDialog').close();showUserGuide();};
 for(const [key,name] of Object.entries(names))$('estateNavDialog').querySelector('nav').append(action(name,()=>navigate(key)));
 $('previewInfo').onclick=()=>{$('estateNavDialog').close();$('aboutDialog').showModal();};
 $('menuMapSources').onclick=()=>{$('estateNavDialog').close();$('mapCreditsDialog').showModal();};
