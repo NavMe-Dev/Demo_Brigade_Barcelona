@@ -1088,6 +1088,7 @@ body[data-section=neighbourhood] #estatePanel .panel-top h2{font-size:30px;line-
 body[data-section=neighbourhood] #estatePanel .panel-top{margin-bottom:2px}
 body[data-section=neighbourhood] #estatePanelContent>.panel-copy{font-size:14px;line-height:1.5;color:#696058;margin:0 0 5px}
 body[data-section=neighbourhood] #estatePanelContent>.panel-note{font-size:12px;color:#877a6d;margin:5px 0 18px}
+body[data-section=neighbourhood] .neighbourhood-retry{width:auto;min-height:28px;padding:4px 10px;border:1px solid #cdb9a8;border-radius:5px;background:#fffaf1;color:#783940;font-size:12px;font-weight:600}
 body[data-section=neighbourhood] .neighbourhood-panel-tools:has(.neighbourhood-home){margin:0 0 5px}
 body[data-section=neighbourhood] .neighbourhood-home{border:0;background:transparent;padding:0;color:#783940;font-size:13px;font-weight:600}
 body[data-section=neighbourhood] .neighbourhood-home:hover{text-decoration:underline;background:transparent}

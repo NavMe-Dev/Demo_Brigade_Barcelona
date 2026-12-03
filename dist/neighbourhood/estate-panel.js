@@ -40,9 +40,20 @@ export async function mountNeighbourhood({host,site,origin,poi,radius,returnHome
   sheet.setAttribute('aria-expanded','false');
   tools.append(back,sheet);host.prepend(tools);
   const status=el('p','Loading mapped destinations…','panel-note');status.setAttribute('role','status');host.append(status);
-  let data;
-  try{data=await loadCatalogue(origin);}catch{status.textContent='Nearby destinations are unavailable. Reopen Neighbourhood to retry.';return;}
-  if(signal.aborted)return;
+  async function getCatalogue(){
+    while(!signal.aborted){
+      status.textContent='Loading mapped destinations…';
+      try{return await loadCatalogue(origin);}catch{
+        if(signal.aborted)return null;
+        const retry=button('Retry',()=>{},'neighbourhood-retry');
+        status.replaceChildren(document.createTextNode('Nearby destinations are unavailable. '),retry);
+        await new Promise(resolve=>{retry.onclick=resolve;signal.addEventListener('abort',resolve,{once:true});});
+      }
+    }
+    return null;
+  }
+  const data=await getCatalogue();
+  if(!data||signal.aborted)return;
   layer=site.attachNeighbourhood(context=>makeLayer(context,data.origin,selectPlace));
   const allowed=new Set(data.categories||Object.keys(categories));
   const selectedKinds=new Map([...allowed].map(key=>[key,new Set(data.places.filter(p=>p.category===key).map(p=>p.kind))]));

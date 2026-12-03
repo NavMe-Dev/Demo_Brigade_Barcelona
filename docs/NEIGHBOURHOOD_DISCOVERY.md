@@ -25,7 +25,7 @@ Event collection is opt-in. It records anonymous visitor and tab-session IDs, pr
 
 ## Render deployment
 
-The existing static build can serve the buyer map, bundled places, filters and browser-local interactions. The full feature uses a same-origin backend. Stage it on a separate Render web service and verify the buyer path before pointing a custom domain at it. Use a single instance with a persistent disk mounted at `/var/data`. [Render web services](https://render.com/docs/web-services) · [Render persistent disks](https://render.com/docs/disks)
+The current Brigade Barcelona Render deployment is a static site. Its buyer Neighbourhood catalogue loads `data/neighbourhood.json` and `data/neighbourhood-featured.json` directly from the published build, including all 403 existing mapped destinations. `npm run build:production` includes both assets in `build/site` and the Render publish directory `build`. The static deployment has no `/api/neighbourhood/catalog` handler. The Python API below remains available for a separately hosted backend with admin curation, uploaded images, event storage and verified route estimates; those server-only operations are unavailable on the current static site. [Render web services](https://render.com/docs/web-services) · [Render persistent disks](https://render.com/docs/disks)
 
 | Setting | Value |
 | --- | --- |

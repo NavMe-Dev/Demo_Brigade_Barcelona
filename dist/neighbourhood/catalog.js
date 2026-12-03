@@ -27,15 +27,32 @@ export function circle([lon,lat], km, segments = 120) {
 const url = path => new URL(path,import.meta.url);
 async function read(path, signal = AbortSignal.timeout(10000)) {
   const response = await fetch(path,{signal});
-  if (!response.ok) throw new Error('Neighbourhood data unavailable');
+  if (!response.ok) throw new Error('Neighbourhood data unavailable ('+response.status+')');
+  if (!/^application\/(?:[\w.-]+\+)?json\b/i.test(response.headers.get('content-type')||'')) throw new Error('Neighbourhood response is not JSON');
   return response.json();
+}
+function validateCatalogue(data,featured){
+  if(!data||!Array.isArray(data.origin)||data.origin.length!==2||!data.origin.every(Number.isFinite)
+    ||!Number.isFinite(data.radius)||data.radius<=0||!Array.isArray(data.places)||!data.places.length
+    ||!featured||Array.isArray(featured)||typeof featured!=='object')throw new Error('Invalid neighbourhood catalogue');
+  const ids=new Set();
+  for(const p of data.places){
+    if(!p||typeof p.id!=='string'||!p.id||ids.has(p.id)||typeof p.name!=='string'||!p.name
+      ||!categories[p.category]||typeof p.kind!=='string'||!p.kind
+      ||!Array.isArray(p.point)||p.point.length!==2||!p.point.every(Number.isFinite)
+      ||typeof p.source!=='string')throw new Error('Invalid neighbourhood destination');
+    ids.add(p.id);
+  }
+  return {...data,routeModes:Array.isArray(data.routeModes)?data.routeModes:[],places:data.places.map(p=>({...p,...featured[p.id]}))};
 }
 let cached;
 export function loadCatalogue(origin) {
-  if (!cached) cached = read('/api/neighbourhood/catalog').catch(async () => {
-    const [snapshot,featured] = await Promise.all([read(url('../data/neighbourhood.json')),read(url('../data/neighbourhood-featured.json'))]);
-    return {...snapshot, places:snapshot.places.map(p=>({...p,...featured[p.id]}))};
-  }).then(data => ({...data,origin:data.origin || origin,places:data.places.map(p=>({
+  if (!cached) cached = read(url('../data/arcgis-runtime.json')).catch(()=>({})).then(async runtime=>{
+    if(runtime.neighbourhoodApiEnabled)return {...validateCatalogue(await read('/api/neighbourhood/catalog'),{}),apiEnabled:true};
+    const [snapshot,featured]=await Promise.all([read(url('../data/neighbourhood.json')),read(url('../data/neighbourhood-featured.json'))]);
+    return validateCatalogue(snapshot,featured);
+  })
+    .then(data => ({...data,origin:data.origin || origin,places:data.places.map(p=>({
     ...p,km:distance(data.origin || origin,p.point),
   })).sort((a,b)=>a.km-b.km)})).catch(error=>{cached=null;throw error;});
   return cached;

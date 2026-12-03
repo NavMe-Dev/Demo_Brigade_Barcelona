@@ -1,5 +1,5 @@
 import { trackNeighbourhood } from './telemetry.js';
-import { circle,distance,format,date,human,matchPlace,rings } from './catalog.js';
+import { circle,distance,format,date,human,matchPlace,rings,loadCatalogue } from './catalog.js';
 const $ = id => document.getElementById(id);
 const categories = {
   essentials: ['Essential Services', '✚', '#91efd0', 'Access to healthcare, education and everyday services.'],
@@ -567,16 +567,8 @@ $('ask').onsubmit = async event => {
 async function initialize() {
   if (matchMedia('(max-width: 790px)').matches) $('discovery-options').open = false;
   locationData = await get('../data/location.json');
-  try {
-    data = await get('/api/neighbourhood/catalog');
-    api = true;
-  } catch {
-    const [catalogue, editorial] = await Promise.all([
-      get('../data/neighbourhood.json').catch(() => ({places:[],origin:locationData.projectCenter,radius:20})),
-      get('../data/neighbourhood-featured.json').catch(() => ({})),
-    ]);
-    data = {...catalogue, places:catalogue.places.map(p => ({...p,...editorial[p.id]}))};
-  }
+  data = await loadCatalogue(locationData.projectCenter);
+  api = data.apiEnabled === true;
   data.routeModes ||= [];
   places = data.places.map(p => ({...p,km:distance(data.origin,p.point)})).sort((a,b) => a.km-b.km);
   maxRadius = data.radius || 20;
@@ -651,4 +643,7 @@ async function initialize() {
   const shared = byId(new URLSearchParams(window.location.search).get('poi'));
   if (shared) select(shared);
 }
-initialize().catch(() => { $('map-status').textContent = 'The project location could not be loaded. Reload to try again.'; });
+initialize().catch(() => {
+  const status=$('map-status');status.textContent='Nearby destinations are unavailable. ';
+  status.append(button('Retry',()=>location.reload()));
+});

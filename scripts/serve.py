@@ -36,6 +36,7 @@ class Handler(SimpleHTTPRequestHandler):
             return super().do_GET()
         built_config = Path(self.directory) / CONFIG.lstrip("/")
         configured = settings() if Path(self.directory).resolve() == ROOT / "dist" else json.loads(built_config.read_text())
+        configured['neighbourhoodApiEnabled'] = True
         payload = json.dumps(configured).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
