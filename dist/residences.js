@@ -5,13 +5,13 @@ const button=(text,fn,cls)=>{const b=element('button',text,cls);b.type='button';
 const fmt=n=>n.toLocaleString('en-IN');
 export const configuration=a=>a.bedrooms+' BHK'+(a.has_study?' + study':'');
 export const defaultFilters=()=>({wings:[],configs:[],floors:[],sbaMin:0,sbaMax:Infinity,carpetMin:0,carpetMax:Infinity});
-function chipGroup(parent,title,choices,set,current,update){
+function chipGroup(parent,title,choices,set,current,update,exclusive=false){
  const g=element('fieldset',null,'filter-group');g.append(element('legend',title));
  const row=element('div',null,'filter-chips');
  for(const [value,name] of choices){
   const b=button(name,()=>{
     const old=current[set];
-    current[set]=value==null?[]:old.includes(value)?old.filter(v=>v!==value):[...old,value];
+    current[set]=value==null?[]:exclusive?(old.length===1&&old.includes(value)?[]:[value]):old.includes(value)?old.filter(v=>v!==value):[...old,value];
     for(const c of row.children)c.setAttribute('aria-pressed',String(c.value==='all'?!current[set].length:current[set].some(v=>String(v)===c.value)));
     update();
   });
@@ -35,7 +35,7 @@ export function mountFilters(root,{project,filters,selected,onResults,onChoose})
  let selectedCode=selected;
  function update(){
    let results=matchingLayouts(project,filters);
-   const chosen=results.find(a=>a.code===selectedCode)||results[0];selectedCode=chosen?.code;
+   const chosen=results.find(a=>a.code===selectedCode);selectedCode=chosen?.code||null;
    summary.textContent=results.length+' matching '+(results.length===1?'layout':'layouts');
    cards.replaceChildren();
    for(const a of results){
@@ -46,9 +46,9 @@ export function mountFilters(root,{project,filters,selected,onResults,onChoose})
    if(!results.length)cards.append(element('p','Adjust a filter to see more layouts.','panel-note'));
    onResults(chosen);
  }
- chipGroup(form,'Wing',[[null,'All wings'],['A','Wing A'],['B','Wing B']],'wings',filters,update);
- chipGroup(form,'Configuration',[['three','3 BHK'],['study','3 BHK + study'],['four','4 BHK']],'configs',filters,update);
- chipGroup(filtersMore,'Documented floors',project.templates.flatMap(t=>t.levels).sort((a,b)=>a-b).map(n=>[n,n===12?'12 · Refuge':String(n)]),'floors',filters,update);
+ chipGroup(form,'Wing',[[null,'All wings'],['A','Wing A'],['B','Wing B']],'wings',filters,update,true);
+ chipGroup(form,'Configuration',[['three','3 BHK'],['study','3 BHK + study'],['four','4 BHK']],'configs',filters,update,true);
+ chipGroup(filtersMore,'Documented floors',project.templates.flatMap(t=>t.levels).sort((a,b)=>a-b).map(n=>[n,n===12?'12 · Refuge':String(n)]),'floors',filters,update,true);
  range(filtersMore,'Total SBA','sbaMin','sbaMax',filters,update);range(filtersMore,'Carpet area','carpetMin','carpetMax',filters,update);
  root.append(form,filtersMore,summary,cards);update();
 }

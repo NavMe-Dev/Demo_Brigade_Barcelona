@@ -43,7 +43,7 @@ const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let introPlaying=false;
 let neighbourhoodAbort,neighbourhoodReturn,neighbourhoodSelection;
 let project,section='overview',wing=null,floor=null,selected='A3',mood='sunset',amenity='eco-deck',cameraView='aerial';
-let queuedSection=null,live=false,job=0,panelVersion=0,planWidget,detailOpen=false,pendingNav=null,skip=false;
+let queuedSection=null,live=false,job=0,panelVersion=0,planWidget,detailOpen=false,apartmentChosen=false,pendingNav=null,skip=false;
 const exteriorViews = [
  ['front','Architectural Hero'], ['gardensWide','Scenic Gardens'], ['frontage','Front Road'],
  ['aerial','Complete Masterplan'], ['rear','Rear façade'], ['ecoGarden','Garden View'],
@@ -63,7 +63,7 @@ function query(push=false){
  if(section!=='overview')q.set('scene',section);
  if(wing&&['towers','apartments'].includes(section))q.set('wing',wing);
  if(floor&&['towers','apartments'].includes(section))q.set('floor',floor);
- if(section==='apartments'&&selected)q.set('design',selected);
+ if(section==='apartments'&&apartmentChosen&&selected)q.set('design',selected);
  if(section==='amenities')q.set('amenity',amenity);
  if(section==='neighbourhood'){
   if(neighbourhoodSelection?.poi)q.set('poi',neighbourhoodSelection.poi);
@@ -101,8 +101,8 @@ function panelVisible(open){
  site.setSection(section,amenity);
 }
 function detailsVisible(open){
- detailOpen=Boolean(open&&section==='apartments'&&selected);detail.hidden=!detailOpen;
- $('showLayout').hidden=section!=='apartments'||detailOpen||!selected;
+ detailOpen=Boolean(open&&section==='apartments'&&apartmentChosen&&selected);detail.hidden=!detailOpen;
+ $('showLayout').hidden=section!=='apartments'||detailOpen||!apartmentChosen||!selected;
  if(detailOpen&&small()){shell.hidden=true;$('reopenPanel').hidden=true;}
 }
 function p(text,cls='panel-copy'){content.append(el('p',text,cls));}
@@ -124,14 +124,14 @@ function compare(code){
  if(!included)notice('Design '+code+' added to Compare.');
 }
 function refreshDetails(){
- const a=current();if(section!=='apartments'||!a){detail.hidden=true;return;}
+ const a=current();if(section!=='apartments'||!apartmentChosen||!a){detail.hidden=true;return;}
  modelCard(detail,a,{saved,compared,floor,onSave:save,onCompare:compare,onEnter:openDesign,onViewPlan:v=>showSheet('Wing '+v.wing+' · '+v.code,v.plan),
  onBuilding:()=>navigate('towers'),onClose:()=>{detailsVisible(false);if(small())panelVisible(true);}});
 }
 function pickDesign(code,openDetails=true){
  const a=project.layouts.find(x=>x.code===code);if(!a)return;
  if(floor&&!designsOnFloor(project,floor).some(x=>x.code===code)){notice('This bay is a refuge area on floor 12.');return;}
- selected=code;wing=a.wing;site.highlight(wing,floor,selected);
+ selected=code;apartmentChosen=true;wing=a.wing;site.highlight(wing,floor,selected);
  if(section==='apartments'){refreshDetails();if(openDetails)detailsVisible(true);if(floor)site.focusDesign(code,floor);query();}
  else{filters={...defaultFilters(),wings:[wing],floors:floor?[floor]:[]};navigate('apartments');if(openDetails)detailsVisible(true);}
 }
@@ -203,9 +203,13 @@ function renderPanel(){
   content.append(action('Browse Wing '+wing+' designs',()=>navigate('apartments'),'estate-action'));
  }else if(section==='apartments'){
   $('estatePanelKicker').textContent='Residence collection';
-  let mounting=true;mountFilters(content,{project,filters,selected,onResults:a=>{
-    selected=a?.code||null;wing=filters.wings.length===1?filters.wings[0]:null;floor=filters.floors.length===1?filters.floors[0]:null;
-    refreshDetails();detailsVisible(Boolean(a)&&(!small()||detailOpen));site.highlight(a?.wing||wing,floor,selected);if(!mounting)query();
+  let mounting=true;mountFilters(content,{project,filters,selected:apartmentChosen?selected:null,onResults:a=>{
+    if(apartmentChosen&&!a){apartmentChosen=false;selected=null;}
+    const previousFloor=floor;
+    wing=filters.wings.length===1?filters.wings[0]:null;floor=filters.floors.length===1?filters.floors[0]:null;
+    const focusWing=wing||(apartmentChosen?current()?.wing:null)||'A';
+    refreshDetails();detailsVisible(Boolean(a)&&apartmentChosen&&(!small()||detailOpen));site.highlight(focusWing,floor,apartmentChosen?selected:null);
+    if(!mounting){if(previousFloor!==floor){if(floor)site.focusFloor(focusWing,floor);else sectionCamera();}query();}
   },onChoose:a=>pickDesign(a.code)});mounting=false;
  }else if(section==='compare'){
    mountCompare(content,{project,ids:compared,onToggle:compare,onOpen:openDesign,onPlan:a=>showSheet('Design '+a.code,a.plan),balconies:collectionMeta,previews:previewImages});
@@ -217,16 +221,23 @@ function renderPanel(){
   rows(views.map(([key,label])=>[label,()=>site.goView(key)]));
   panelPlan(amenity,token);
  }else if(section==='masterplan'){
-  choices('Viewpoint',exteriorViews,cameraView,key=>{cameraView=key;site.goView(key);renderPanel();});
-  rows([['Select a wing',()=>navigate('towers')]]);
+  const controls=el('div',null,'masterplan-controls');
+  const viewLabel=el('label','Viewpoint','panel-label');viewLabel.htmlFor='masterplanView';
+  const viewSelect=el('select');viewSelect.id='masterplanView';viewSelect.ariaLabel='Masterplan viewpoint';
+  for(const [key,name] of exteriorViews)viewSelect.add(new Option(name,key));
+  viewSelect.value=cameraView;
+  viewSelect.onchange=()=>{cameraView=viewSelect.value;site.goView(cameraView);};
+  controls.append(viewLabel,viewSelect);
+  const actions=el('div',null,'masterplan-actions');
+  actions.append(action('Select a wing',()=>navigate('towers'),'estate-action secondary'));
   let touring=false;
   const tour=action('Architectural flythrough',async()=>{
     if(touring){site.stopIntroduction();return;}
     touring=true;tour.textContent='Stop flythrough';
     await site.tourArchitecture();
     touring=false;tour.textContent='Architectural flythrough';
-  },'estate-action');
-  content.append(tour);
+  },'estate-action secondary');
+  actions.append(tour);controls.append(actions);content.append(controls);
   panelPlan('masterplan',token);
  }else if(section==='location')locationPanel();
 }
@@ -258,7 +269,7 @@ function navigate(next,{push=true,motion=true,write=true}={}){
  document.body.classList.toggle('estate-detail',next!=='overview');document.body.dataset.section=section;
  for(const b of document.querySelectorAll('.estate-nav button')){if(b.dataset.section===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
  if(next==='apartments'&&wing&&!filters.wings.length)filters.wings=[wing];
- site.activate(true);panelVisible(next!=='overview' && (next!=='towers'||!small()||Boolean(wing)));detailOpen=!small();renderPanel();
+ site.activate(true);panelVisible(next!=='overview' && (next!=='towers'||!small()||Boolean(wing)));detailOpen=apartmentChosen&&!small();renderPanel();
  site.highlight(next==='apartments'?(wing||current()?.wing):next==='towers'?wing:null,floor,next==='apartments'?selected:null);
  if(live&&motion)sectionCamera();if(write)query(push);
 }
@@ -294,6 +305,7 @@ async function route(q,initial=false){
  setMood(q.get('light')==='daylight'?'day':q.get('light')==='evening'?'night':q.get('light')||'sunset',false);
  const invalid=(shared||legacy)&&!design;if(invalid)notice('That design could not be found. Browse the brochure collection.');
  let next=invalid?'apartments':q.get('scene')||(key?'amenities':requestedWing?'towers':'overview');
+ apartmentChosen=next==='apartments'&&Boolean(legacy&&design&&!invalid);
  if((shared||view==='walk'||view==='dollhouse')&&!invalid){next='apartments';filters.wings=[design.wing];}
  if(next==='journey')next='towers';
  if(next==='neighborhood')next='neighbourhood';
@@ -326,7 +338,7 @@ const guideAPI={
   if(next==='towers'&&shell.hidden)panelVisible(true);
  },
  prepare:item=>{
-  if(item.scene==='apartments'&&item.selector.startsWith('#layoutInfo'))detailsVisible(true);
+  if(item.scene==='apartments'&&item.selector.startsWith('#layoutInfo')){if(!apartmentChosen)pickDesign(project.layouts.find(a=>a.wing===wing)?.code||'A3');detailsVisible(true);}
   if(item.scene==='interior'&&$('propertyCard').classList.contains('collapsed'))$('cardToggle').click();
   if(item.scene==='neighbourhood'&&innerWidth<=900&&shell.dataset.neighbourhoodSheet!=='expanded')shell.dataset.neighbourhoodSheet='expanded';
  },

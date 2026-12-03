@@ -890,6 +890,17 @@ body.estate-detail .estate-foot {
 .estate-panel{background:#faf6ecf5;border-radius:6px}
 .estate-panel .panel-top h2{margin:5px 0 12px}
 .estate-panel h2,.estate-nav-dialog h2{color:#53241e}
+body[data-section=amenities] #estatePanelContent>.panel-row-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:7px 0 16px;border:0}
+body[data-section=amenities] #estatePanelContent>.panel-row-list button{min-width:0;min-height:44px;padding:9px 11px;border:1px solid #d9cbb8;border-radius:6px;background:#fffaf1;color:#60342d;font-size:.78rem;line-height:1.3;gap:5px}
+body[data-section=amenities] #estatePanelContent>.panel-row-list button:after{font-size:1rem;line-height:1;flex:none;color:#8b6957}
+body[data-section=amenities] #estatePanelContent>.panel-row-list button:hover,body[data-section=amenities] #estatePanelContent>.panel-row-list button:focus-visible{border-color:#8f6259;background:#f4e9da}
+body[data-section=masterplan] .masterplan-controls{display:grid;gap:9px;margin:4px 0 18px;min-width:0}
+body[data-section=masterplan] .masterplan-controls .panel-label{margin:0;color:#69483b}
+body[data-section=masterplan] #masterplanView{height:42px;padding:8px 10px;border:1px solid #d3c3ae;border-radius:6px;background:#fffaf1;color:#542f28;font-size:.83rem}
+body[data-section=masterplan] .masterplan-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:2px}
+body[data-section=masterplan] .masterplan-actions .estate-action{width:100%;min-width:0;min-height:42px;margin:0;padding:8px 10px;border:1px solid #d3c3ae;border-radius:6px;background:#fffaf1;color:#66372e;font-size:.76rem;line-height:1.25;text-align:center}
+body[data-section=masterplan] .masterplan-actions .estate-action:hover,body[data-section=masterplan] .masterplan-actions .estate-action:focus-visible{background:#f1e6d7;border-color:#8b625a}
+body[data-section=masterplan] .amenity-host{border-top:1px solid #ded1c0;padding-top:16px}
 .layout-info{left:auto;right:3.6vw;top:146px;width:min(280px,23vw);max-height:calc(100dvh - 249px)}
 .layout-info .estate-areas{justify-content:space-between}.layout-info .estate-areas strong{font-size:1.45rem}.layout-info .estate-aux button{font-size:.76rem}
 .design-config{color:#685d53;font-size:.84rem;margin-bottom:10px}
