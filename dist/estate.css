@@ -1143,6 +1143,8 @@ body[data-section=neighbourhood] .neighbourhood-radius-button{display:flex;align
 body[data-section=neighbourhood] .neighbourhood-results h3{font:600 13px/1.3 system-ui;color:#72353a;margin:19px 0 8px}
 body[data-section=neighbourhood] .neighbourhood-results .neighbourhood-result{font:500 12px/1.35 system-ui;color:#68343b}
 body[data-section=neighbourhood] #estatePanel .neighbourhood-ask>summary{font:600 13px/1.3 system-ui;color:#72353a}
+body[data-section=neighbourhood] #sceneQualification,body[data-section=neighbourhood] #mapCreditsButton{display:none}
+body[data-section=neighbourhood] #lightingSheet label[for=estateQuality],body[data-section=neighbourhood] #estateQuality{display:none}
 .neighbourhood-map-popup{position:absolute;z-index:5;box-sizing:border-box;width:min(300px,calc(100vw - 24px));max-height:min(50dvh,390px);pointer-events:auto;background:#fbf7ef;border:1px solid #d8c8b6;border-radius:12px;box-shadow:0 12px 34px #21171066;color:#4c3b35}
 .neighbourhood-map-popup:after{content:'';position:absolute;left:var(--pointer-x);bottom:-9px;width:16px;height:16px;background:#fbf7ef;border-right:1px solid #d8c8b6;border-bottom:1px solid #d8c8b6;transform:translateX(-50%) rotate(45deg)}
 .neighbourhood-map-popup.below:after{top:-9px;bottom:auto;border:0;border-left:1px solid #d8c8b6;border-top:1px solid #d8c8b6}
