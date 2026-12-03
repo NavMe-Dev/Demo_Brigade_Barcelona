@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighbourhood · Brigade Barcelona</title>
+  <script>
+    const target = new URL('../', window.location.href);
+    target.search = window.location.search;
+    target.searchParams.set('scene', 'neighbourhood');
+    target.hash = window.location.hash;
+    window.location.replace(target);
+  </script>
+</head>
+<body>
+  <p><a href="../?scene=neighbourhood">Open Neighbourhood in the Brigade Barcelona experience</a></p>
+</body>
+</html>

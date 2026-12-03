@@ -21,6 +21,7 @@ Open the [buyer experience](http://127.0.0.1:5173/experience/) for the cinematic
 - In walk mode, use the window and balcony controls to approach openings. Switch between compatible floors from the apartment card, or compare the same outlook on two floors. In dollhouse mode, select **Apartment in Building** for a section through the tower.
 - Use the masterplan or a deck’s numbered legend to move to the matching 3D location. Explore the clubhouse programme through its labelled conceptual studies. [Eco Deck](http://127.0.0.1:5173/experience/?amenity=eco-deck) · [Sky Deck](http://127.0.0.1:5173/experience/?amenity=sky-deck) · [Clubhouse](http://127.0.0.1:5173/experience/?amenity=clubhouse)
 - **Property info** displays the address. Morning, Daylight, Golden hour and Night are available from the lighting control.
+- **Neighbourhood** opens destinations, distance rings and optional quests inside the existing 3D property scene. [Data, administration and deployment](docs/NEIGHBOURHOOD_DISCOVERY.md)
 
 ## Source and evidence
 

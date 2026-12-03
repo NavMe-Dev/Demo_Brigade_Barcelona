@@ -139,6 +139,7 @@ export async function loadHybrid(loader, invalidate) {
     invalidate();
   }).catch(()=>{});
   let regionArc, regionMaterial;
+  let regionalHeight=terrain.heightAt;
   async function loadRegion() {
     const [location,grid]=await Promise.all([
       fetch(new URL('./data/location.json',import.meta.url)).then(response=>response.json()),
@@ -161,6 +162,7 @@ export async function loadHybrid(loader, invalidate) {
       const distance=Math.max(Math.abs(x),Math.abs(z));
       return THREE.MathUtils.lerp(terrain.heightAt(x,z),height,THREE.MathUtils.smoothstep(distance,terrain.radius,terrain.radius+1024));
     }
+    regionalHeight=sample;
     const axis=[];
     for(let value=-32768;value< -terrain.radius;value+=256)axis.push(value);
     for(let value=-terrain.radius;value<=terrain.radius;value+=terrain.step)axis.push(value);
@@ -186,7 +188,7 @@ export async function loadHybrid(loader, invalidate) {
   const localCamera=new THREE.PerspectiveCamera(), inverse=new THREE.Matrix4();
   const frustum=new THREE.Frustum(), clip=new THREE.Matrix4();
   return {
-    root, terrain, regionReady,
+    root, terrain, regionReady, heightAt:(x,z)=>regionalHeight(x,z),
     retryImagery(){arc?.retry();regionArc?.retry();},
     async prepareArrival(camera,height) {
       if(!arc)return false;

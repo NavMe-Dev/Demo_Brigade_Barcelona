@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101a24">
+  <title>Discover the Neighbourhood · Brigade Barcelona</title>
+  <link rel="icon" href="../assets/branding/brigade-barcelona.png">
+  <link rel="stylesheet" href="../vendor/maplibre/maplibre-gl.css">
+  <link rel="stylesheet" href="./neighbourhood.css">
+  <script defer src="../vendor/maplibre/maplibre-gl.js"></script>
+  <script type="module" src="./neighbourhood.js"></script>
+</head>
+<body>
+<header class="mast"><a class="brand" href="../experience/"><img src="../assets/branding/brigade-barcelona.png" alt="Brigade Barcelona"></a><a href="../experience/">Return to property</a></header>
+<main>
+  <section class="intro">
+    <p class="eyebrow">Discover the Neighbourhood</p>
+    <h1>Your Home. Your Neighbourhood. <em>Your World.</em></h1>
+    <p>Explore everything that makes life around your home special.</p>
+  </section>
+  <section class="workspace" id="workspace" aria-label="Neighbourhood explorer">
+    <aside class="filters">
+      <h2>Explore by category</h2>
+      <div class="categories" id="categories"></div>
+      <details class="discovery-options" id="discovery-options" open>
+        <summary>Distance and search filters</summary>
+        <h3>Distance rings</h3>
+      <div class="chips" id="rings"></div>
+      <p class="quiet">Rings show straight-line distances from Plot 20.</p>
+      <label for="radius">Discovery radius</label>
+      <select id="radius"><option value="1">1 km</option><option value="3">3 km</option><option value="5">5 km</option><option value="10">10 km</option><option value="20">20 km</option></select>
+      <label for="search">Find a destination</label>
+      <input id="search" type="search" placeholder="Name or place type">
+        <button id="saved" aria-pressed="false">Saved places</button>
+      </details>
+    </aside>
+    <div class="map-column">
+      <div class="map-toolbar">
+        <div class="chips"><button id="map-view" aria-pressed="true">Map</button><button id="list-view" aria-pressed="false">List</button></div>
+        <div class="chips"><button id="home">Home base</button><button id="fullscreen">Full screen</button></div>
+      </div>
+      <div id="map" aria-label="Interactive destination map"></div>
+      <div id="list" class="places" hidden></div>
+      <p id="map-status" class="map-status" role="status">Loading the neighbourhood…</p>
+    </div>
+    <aside class="intelligence">
+      <section id="life" aria-labelledby="life-title">
+        <h2 id="life-title">Life Around Your Home</h2>
+        <p class="quiet">Kokapet, Hyderabad</p>
+        <div id="stats"></div>
+        <p id="updated" class="quiet"></p>
+      </section>
+      <section id="detail" aria-label="Selected destination" hidden></section>
+    </aside>
+    <section class="quest" aria-labelledby="quest-title">
+      <div><p class="eyebrow">Guided discovery</p><h2 id="quest-title">Neighbourhood Quest</h2><p id="quest-description" class="quiet" aria-live="polite"></p></div>
+      <div id="missions" class="missions"></div>
+    </section>
+  </section>
+  <section class="editorial">
+    <h2>Places Worth Exploring</h2>
+    <div class="featured" id="featured"></div>
+  </section>
+  <section class="supplement">
+    <section><h2>Compare destinations</h2><div id="compare"><p class="quiet">Choose up to three places from their destination cards.</p></div></section>
+    <section><h2>Ask About Your Neighbourhood</h2>
+      <form id="ask"><label for="question" class="sr-only">Your question</label><input id="question" maxlength="180" required placeholder="Show schools within 5 km"><button>Ask</button></form>
+      <div id="answer" aria-live="polite"></div>
+    </section>
+  </section>
+</main>
+<footer><a href="../experience/?scene=enquire" id="enquire">Enquire about Brigade Barcelona</a><label><input id="consent" type="checkbox"> Share anonymous discovery analytics</label><a href="https://www.openstreetmap.org/fixthemap">Report a map issue</a></footer>
+</body>
+</html>

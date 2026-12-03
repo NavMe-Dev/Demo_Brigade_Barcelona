@@ -36,6 +36,13 @@ export function configureEnquiry(notify) {
     link.href = url;
     link.download = 'Brigade_Barcelona_Enquiry_Draft.txt';
     link.click();
+    try {
+      if (sessionStorage.getItem('bb-near-session')) {
+        import('./neighbourhood/telemetry.js')
+          .then(({trackNeighbourhood}) => trackNeighbourhood('neighbourhood_enquiry_draft_prepared'))
+          .catch(() => {});
+      }
+    } catch {}
     setTimeout(() => URL.revokeObjectURL(url), 1500);
     dialog.close();
     notify('Your private enquiry note has been downloaded.');

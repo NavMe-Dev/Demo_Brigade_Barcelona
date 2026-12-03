@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighbourhood Management · Brigade Barcelona</title>
+  <link rel="icon" href="../../assets/branding/brigade-barcelona.png">
+  <link rel="stylesheet" href="../../neighbourhood/neighbourhood.css">
+  <style>
+    main{max-width:1100px}.admin-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:1rem}
+    form,fieldset{display:grid;gap:.55rem}fieldset{padding:.7rem;border:1px solid var(--border);border-radius:.5rem}
+    label{display:grid;gap:.2rem}label:has(input[type=checkbox]){display:flex;align-items:center}
+    fieldset input[type=checkbox]{width:auto}textarea{font:inherit;color:inherit;background:#162432;border:1px solid var(--border);border-radius:.5rem;padding:.6rem}
+    #login{max-width:420px;margin:1rem 0}.admin-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem}
+    table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:.45rem;border-bottom:1px solid var(--border);overflow-wrap:anywhere}
+    #status{margin:.7rem 0;color:var(--accent)}.admin-grid section{min-width:0}
+  </style>
+  <script type="module" src="./admin.js"></script>
+</head>
+<body>
+<header class="mast"><a href="../../neighbourhood/">Buyer discovery map</a><span>Brigade Barcelona</span></header>
+<main>
+  <section class="intro"><h1>Neighbourhood management</h1></section>
+  <form id="login"><label>Admin access token<input type="password" id="token" required autocomplete="off"></label><button>Open management</button></form>
+  <p id="status" role="status"></p>
+  <div id="admin" hidden>
+    <div class="admin-grid supplement">
+      <section>
+        <h2>Property and provider</h2>
+        <form id="settings">
+          <div class="admin-row"><label>Longitude<input name="lon" type="number" step="any" required></label><label>Latitude<input name="lat" type="number" step="any" required></label></div>
+          <label><input name="verified" type="checkbox"> I checked this point against the published parcel</label>
+          <label>Discovery radius<select name="radius"><option>1</option><option>3</option><option>5</option><option>10</option><option>20</option></select></label>
+          <fieldset id="categories"><legend>Published categories</legend></fieldset>
+          <label>Quest titles, one per line in mission order<textarea name="journeys" rows="5" maxlength="304" placeholder="Everyday Essentials&#10;Family First&#10;Lifestyle Explorer&#10;Connected Living&#10;Work-Life Balance"></textarea></label>
+          <fieldset id="quest-settings"><legend>Published quest missions</legend></fieldset>
+          <button>Save settings</button>
+          <button type="button" id="refresh">Retrieve nearby places from OpenStreetMap</button>
+        </form>
+      </section>
+      <section>
+        <h2>Destinations</h2>
+        <label>Filter destinations<input id="filter" type="search" placeholder="Search by name"></label>
+        <label>Choose a destination<select id="places"></select></label>
+        <p id="provenance" class="quiet"></p>
+        <form id="place">
+          <fieldset id="manual"><legend>Manual destination</legend>
+            <label>Name<input name="name" maxlength="160"></label>
+            <div class="admin-row"><label>Longitude<input name="lon" type="number" step="any"></label><label>Latitude<input name="lat" type="number" step="any"></label></div>
+            <div class="admin-row"><label>Category<select name="category"></select></label><label>Place type<input name="kind" maxlength="50"></label></div>
+            <label>Address<input name="address" maxlength="260"></label>
+            <label>Verification source<input name="sourceUrl" type="url"></label>
+          </fieldset>
+          <label>Factual description<textarea name="description" maxlength="500" rows="2"></textarea></label>
+          <label>Why it matters to residents<textarea name="residentValue" maxlength="500" rows="2"></textarea></label>
+          <label>Editorial label<select name="label"><option value="">None</option><option>Family Favourite</option><option>Daily Essentials</option><option>Lifestyle Destination</option><option>Connectivity Hub</option><option>Weekend Discovery</option></select></label>
+          <label>Approved image URL<input name="image" maxlength="1500" placeholder="https://"></label>
+          <label>Or upload an approved image<input name="file" type="file" accept="image/jpeg,image/png,image/webp"></label>
+          <label>Image source or credit<input name="imageCredit" maxlength="180"></label>
+          <label><input name="imageApproved" type="checkbox"> Approved for publication</label>
+          <fieldset><legend>Visibility and verification</legend>
+            <label><input name="featured" type="checkbox"> Pin as featured</label>
+            <label><input name="priority" type="checkbox"> Mark as priority</label>
+            <label><input name="hidden" type="checkbox"> Hide from buyers</label>
+            <label><input name="verified" type="checkbox"> I verified this place against its source</label>
+          </fieldset>
+          <button>Save destination</button>
+        </form>
+      </section>
+    </div>
+    <section class="supplement"><section><h2>Neighbourhood analytics</h2><p class="quiet">Counts reflect consented interactions. Enquiry opens are tracked as intent.</p><div id="analytics"></div></section></section>
+  </div>
+</main>
+</body>
+</html>

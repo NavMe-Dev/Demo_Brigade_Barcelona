@@ -33,7 +33,7 @@ function icons(scope = document) {
       '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' + pathIcons[i.dataset.icon] + '"/></svg>';
 }
 icons();
-const names={overview:'Explore',masterplan:'Masterplan',towers:'Building',apartments:'Apartments',amenities:'Amenities',location:'Property info',compare:'Compare',interiors:'Interiors',tour:'Guided tour',enquire:'Enquire'};
+const names={overview:'Explore',masterplan:'Masterplan',towers:'Building',apartments:'Apartments',amenities:'Amenities',neighbourhood:'Neighbourhood',location:'Property info',compare:'Compare',interiors:'Interiors',tour:'Guided tour',enquire:'Enquire'};
 const amenityNames={'eco-deck':'Eco Deck','sky-deck':'Sky Deck',clubhouse:'Clubhouse'};
 const shell=$('estatePanel'),content=$('estatePanelContent'),detail=$('layoutInfo');
 const small=()=>innerWidth<=680;
@@ -41,6 +41,7 @@ const isInside=()=>document.body.classList.contains('exploring');
 const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 const delay=ms=>new Promise(resolve=>setTimeout(resolve,ms));
 let introPlaying=false;
+let neighbourhoodAbort,neighbourhoodReturn,neighbourhoodSelection;
 let project,section='overview',wing=null,floor=null,selected='A3',mood='sunset',amenity='eco-deck',cameraView='aerial';
 let queuedSection=null,live=false,job=0,panelVersion=0,planWidget,detailOpen=false,pendingNav=null,skip=false;
 const exteriorViews = [
@@ -64,6 +65,10 @@ function query(push=false){
  if(floor&&['towers','apartments'].includes(section))q.set('floor',floor);
  if(section==='apartments'&&selected)q.set('design',selected);
  if(section==='amenities')q.set('amenity',amenity);
+ if(section==='neighbourhood'){
+  if(neighbourhoodSelection?.poi)q.set('poi',neighbourhoodSelection.poi);
+  if(neighbourhoodSelection?.radius)q.set('radius',neighbourhoodSelection.radius);
+ }
  if(mood!=='sunset')q.set('light',mood);
  const url=location.pathname+(q.size?'?'+q:'');
  if(url!==location.pathname+location.search)history[push?'pushState':'replaceState'](null,'',url);
@@ -155,13 +160,35 @@ function locationPanel(){
  $('estatePanelTitle').textContent='Property information';
  p(project.location.address);
  p('Published HMDA Plot 20 boundary · 17.402192529° N, 78.312086932° E. Tower siting, surface treatments, planting and apartment views are approximate.','panel-note');
- content.append(action('Back to Building',()=>navigate('towers'),'estate-action'));
+ const discovery=action('Discover the Neighbourhood',()=>navigate('neighbourhood'),'estate-action');
+ content.append(discovery,action('Back to Building',()=>navigate('towers'),'estate-action'));
 }
 function renderPanel(){
  if(!project)return;const token=++panelVersion;planWidget?.destroy();planWidget=null;
  content.replaceChildren();shell.scrollTop=0;$('estatePanelTitle').textContent=names[section];$('estatePanelKicker').textContent='Brigade Barcelona';
  $('experienceDock').hidden=section==='overview';if(section!=='apartments'){detailsVisible(false);$('showLayout').hidden=true;}
- if(section==='towers'){
+ if(section==='neighbourhood'){
+  $('estatePanelKicker').textContent='Discover the area';
+  neighbourhoodAbort?.abort();
+  const controller=new AbortController();neighbourhoodAbort=controller;
+  import('./neighbourhood/estate-panel.js').then(({mountNeighbourhood})=>{
+   if(controller.signal.aborted)return;
+   return mountNeighbourhood({host:content,site,origin:project.location.projectCenter,
+    ...neighbourhoodSelection,signal:controller.signal,
+    changeLink:(poi,radius)=>{neighbourhoodSelection={poi,radius};query(false);},
+    returnHome:()=>{
+      const previous=neighbourhoodReturn;
+      navigate(previous?.section||'towers',{motion:!previous?.pose});
+      if(previous?.pose)site.restoreNeighbourhoodViewpoint(previous.pose);
+    },
+   });
+  }).catch(error=>{
+   if(controller.signal.aborted)return;
+   console.error(error);
+   content.replaceChildren(el('p','Neighbourhood is unavailable. Reopen the panel to retry.','panel-note'),
+    action('Return to Property',()=>navigate('towers'),'estate-action'));
+  });
+ }else if(section==='towers'){
   $('estatePanelTitle').textContent=wing?'Wing '+wing:'The building';
   choices('Select a wing',[['A','Wing A'],['B','Wing B']],wing,pickWing);
   if(!wing){
@@ -205,6 +232,7 @@ function askEnquiry(){
  const a=current();$('enquiryForm').dataset.layout=a?.code||'A3';document.querySelector('[data-enquiry-layout]').textContent=a?'Design '+a.code+' · Wing '+a.wing:'Brigade Barcelona';$('enquiryDialog').showModal();
 }
 function sectionCamera(duration){
+ if(section==='neighbourhood')return;
  if(['towers','apartments'].includes(section)&&wing)return floor?site.focusFloor(wing,floor,duration):site.focusWing(wing,duration);
  const key=section==='amenities'?({'eco-deck':'eco','sky-deck':'sky',clubhouse:'clubhouse'})[amenity]:({overview:'overview',masterplan:cameraView,location:'front',towers:'front'})[section]||'aerial';
  return site.goView(key,duration);
@@ -215,6 +243,15 @@ function navigate(next,{push=true,motion=true,write=true}={}){
  if(next==='enquire'){askEnquiry();return;}
  if(['tour','interiors'].includes(next)){openDesign(selected||'A3',next==='tour'?'tour':'walk');return;}
  if(isInside()){pendingNav={next,push};leaveInterior({cinematic:true});return;}
+ if(next==='neighbourhood'&&section===next&&write){panelVisible(true);return;}
+ if(next==='neighbourhood'&&section!==next){
+  neighbourhoodReturn={section,pose:site.neighbourhoodViewpoint()};
+  if(write)neighbourhoodSelection=null;
+  shell.dataset.neighbourhoodSheet='partial';
+ }else if(next!=='neighbourhood'&&section==='neighbourhood'){
+  neighbourhoodAbort?.abort();neighbourhoodAbort=null;neighbourhoodReturn=null;neighbourhoodSelection=null;
+  delete shell.dataset.neighbourhoodSheet;
+ }
  ++job;$('skipApproach').hidden=true;$('sceneDissolve').classList.remove('active');section=next;syncIntroControl();showExteriorStatus();
  document.body.classList.toggle('estate-detail',next!=='overview');document.body.dataset.section=section;
  for(const b of document.querySelectorAll('.estate-nav button')){if(b.dataset.section===section)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');}
@@ -256,8 +293,11 @@ async function route(q,initial=false){
  const invalid=(shared||legacy)&&!design;if(invalid)notice('That design could not be found. Browse the brochure collection.');
  let next=invalid?'apartments':q.get('scene')||(key?'amenities':requestedWing?'towers':'overview');
  if((shared||view==='walk'||view==='dollhouse')&&!invalid){next='apartments';filters.wings=[design.wing];}
- if(next==='journey'||next==='neighborhood')next='towers';
- navigate(next,{push:false,motion:false});
+ if(next==='journey')next='towers';
+ if(next==='neighborhood')next='neighbourhood';
+ if(next==='neighbourhood')neighbourhoodSelection={poi:q.get('poi'),radius:Number(q.get('radius'))};
+ navigate(next,{push:false,motion:false,write:next!=='neighbourhood'});
+ if(next==='neighbourhood'&&initial)neighbourhoodReturn=null;
  if((shared||view==='walk'||view==='dollhouse')&&!invalid){if(floor===12&&code==='A7'){notice('A7 is replaced by a refuge area on this floor.');return;}await openDesign(code,view==='dollhouse'?'dollhouse':'walk',room,{push:false});}
  else if(live){
    if(section!=='overview')sectionCamera(initial?0:undefined);
@@ -282,7 +322,7 @@ $('estateLight').onclick=()=>{$('lightingSheet').hidden=!$('lightingSheet').hidd
 for(const v of lightingModes){const b=action(v==='day'?'Daylight':v==='sunset'?'Golden hour':v[0].toUpperCase()+v.slice(1),()=>{setMood(v);$('lightingSheet').hidden=true;});b.dataset.mood=v;$('estateMoods').append(b);}
 $('estateQuality').onchange=event=>site.setQuality(event.target.value);
 $('estateRetry').onclick=()=>location.reload();
-$('estateReset').onclick=()=>sectionCamera();$('estateZoomIn').onclick=()=>site.zoom(.8);$('estateZoomOut').onclick=()=>site.zoom(1.25);
+$('estateReset').onclick=()=>section==='neighbourhood'?site.resetNeighbourhoodView():sectionCamera();$('estateZoomIn').onclick=()=>site.zoom(.8);$('estateZoomOut').onclick=()=>site.zoom(1.25);
 $('skipApproach').onclick=()=>{skip=true;site.finishFlight();$('skipApproach').hidden=true;};
 $('homeButton').addEventListener('click',event=>{if(!isInside()){event.stopImmediatePropagation();navigate('overview');}},true);
 $('experienceDock').onclick=e=>{const v=e.target.closest('button')?.dataset.view;if(!v)return;
@@ -294,7 +334,7 @@ window.addEventListener('brigade:interior-light',event=>{
  for(const button of $('estateMoods').querySelectorAll('[data-mood]'))
   button.setAttribute('aria-pressed',String(button.dataset.mood===mood));
 });
-window.addEventListener('brigade:interior-enter',e=>{selected=e.detail.design;site.activate(false);$('skipApproach').hidden=true;});
+window.addEventListener('brigade:interior-enter',e=>{if(section==='neighbourhood')neighbourhoodAbort?.abort();selected=e.detail.design;site.activate(false);$('skipApproach').hidden=true;});
 window.addEventListener('brigade:interior-exit',e=>{
  selected=e.detail.design;wing=selected[0];filters.wings=[wing];saved=loadIds('brigade-designs');site.activate(true);
  const next=pendingNav||{next:'towers',push:false};

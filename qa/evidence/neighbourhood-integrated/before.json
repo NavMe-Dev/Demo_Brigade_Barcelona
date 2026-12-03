@@ -1,0 +1,290 @@
+{
+  "desktop": {
+    "property": {
+      "ms": 1798,
+      "canvas": 1,
+      "camera": [
+        -172.99999999999997,
+        116.00000000000003,
+        296.99999999999994
+      ],
+      "target": [
+        0,
+        85,
+        8
+      ],
+      "pixelRatio": 1,
+      "triangles": 695630,
+      "drawCalls": 225,
+      "geometries": 207,
+      "textures": 36,
+      "quality": "auto",
+      "detail": "low",
+      "floor": null,
+      "renderedFrames": 6,
+      "cameraUpdates": 1,
+      "motion": "manual",
+      "mood": "sunset",
+      "solarDirection": [
+        -0.5401133910772828,
+        0.19640486948264826,
+        0.818353622844368
+      ],
+      "wing": null,
+      "landscape": {
+        "kind": "hybrid",
+        "anchor": [
+          78.312086932,
+          17.402192529
+        ],
+        "anchorElevationM": 596.286,
+        "elevation": {
+          "provider": "open DEM",
+          "reason": "Esri elevation unavailable",
+          "requests": 4
+        },
+        "regionalImagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 0,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "imagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 1,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "roads": {
+          "ready": true,
+          "tiles": 24,
+          "visibleTiles": 24
+        },
+        "buildings": {
+          "ready": true,
+          "active": true,
+          "visibleTiles": 6,
+          "cachedTiles": 6,
+          "pending": 3,
+          "queued": 5,
+          "visibleBuildings": 268,
+          "distantTiles": 7,
+          "residentBytes": 358740,
+          "failures": 0,
+          "excludedRoadConflicts": 1,
+          "heightMethods": {
+            "supplied": 0,
+            "floorCount": 0,
+            "estimated": 269
+          }
+        },
+        "zones": {
+          "blendStartM": 8,
+          "blendEndM": 32
+        }
+      }
+    }
+  },
+  "mobile": {
+    "property": {
+      "ms": 1974,
+      "canvas": 1,
+      "camera": [
+        -172.99999999999997,
+        116.00000000000003,
+        296.99999999999994
+      ],
+      "target": [
+        0,
+        85,
+        8
+      ],
+      "pixelRatio": 0.95,
+      "triangles": 929580,
+      "drawCalls": 194,
+      "geometries": 175,
+      "textures": 45,
+      "quality": "auto",
+      "detail": "low",
+      "floor": null,
+      "renderedFrames": 6,
+      "cameraUpdates": 1,
+      "motion": "manual",
+      "mood": "sunset",
+      "solarDirection": [
+        -0.5401133910772828,
+        0.19640486948264826,
+        0.818353622844368
+      ],
+      "wing": null,
+      "landscape": {
+        "kind": "hybrid",
+        "anchor": [
+          78.312086932,
+          17.402192529
+        ],
+        "anchorElevationM": 596.286,
+        "elevation": {
+          "provider": "open DEM",
+          "reason": "Esri elevation unavailable",
+          "requests": 4
+        },
+        "regionalImagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 0,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "imagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 1,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "roads": {
+          "ready": true,
+          "tiles": 12,
+          "visibleTiles": 12
+        },
+        "buildings": {
+          "ready": true,
+          "active": true,
+          "visibleTiles": 10,
+          "cachedTiles": 10,
+          "pending": 0,
+          "queued": 0,
+          "visibleBuildings": 426,
+          "distantTiles": 6,
+          "residentBytes": 1638570,
+          "failures": 0,
+          "excludedRoadConflicts": 1,
+          "heightMethods": {
+            "supplied": 1,
+            "floorCount": 17,
+            "estimated": 1112
+          }
+        },
+        "zones": {
+          "blendStartM": 8,
+          "blendEndM": 32
+        }
+      }
+    }
+  },
+  "tablet": {
+    "property": {
+      "ms": 2084,
+      "canvas": 1,
+      "camera": [
+        -172.99999999999997,
+        116.00000000000003,
+        296.99999999999994
+      ],
+      "target": [
+        0,
+        85,
+        8
+      ],
+      "pixelRatio": 0.95,
+      "triangles": 1116352,
+      "drawCalls": 216,
+      "geometries": 197,
+      "textures": 48,
+      "quality": "auto",
+      "detail": "low",
+      "floor": null,
+      "renderedFrames": 6,
+      "cameraUpdates": 1,
+      "motion": "manual",
+      "mood": "sunset",
+      "solarDirection": [
+        -0.5401133910772828,
+        0.19640486948264826,
+        0.818353622844368
+      ],
+      "wing": null,
+      "landscape": {
+        "kind": "hybrid",
+        "anchor": [
+          78.312086932,
+          17.402192529
+        ],
+        "anchorElevationM": 596.286,
+        "elevation": {
+          "provider": "open DEM",
+          "reason": "Esri elevation unavailable",
+          "requests": 4
+        },
+        "regionalImagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 0,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "imagery": {
+          "reason": "Checking imagery coverage",
+          "state": "loading",
+          "canRetry": false,
+          "loading": 1,
+          "visibleTiles": 0,
+          "maxZoom": null,
+          "highestVisibleZoom": 0,
+          "textures": 0,
+          "estimatedTextureBytes": 0
+        },
+        "roads": {
+          "ready": true,
+          "tiles": 23,
+          "visibleTiles": 23
+        },
+        "buildings": {
+          "ready": true,
+          "active": true,
+          "visibleTiles": 12,
+          "cachedTiles": 12,
+          "pending": 0,
+          "queued": 0,
+          "visibleBuildings": 525,
+          "distantTiles": 5,
+          "residentBytes": 1752846,
+          "failures": 0,
+          "excludedRoadConflicts": 1,
+          "heightMethods": {
+            "supplied": 1,
+            "floorCount": 17,
+            "estimated": 1190
+          }
+        },
+        "zones": {
+          "blendStartM": 8,
+          "blendEndM": 32
+        }
+      }
+    }
+  }
+}

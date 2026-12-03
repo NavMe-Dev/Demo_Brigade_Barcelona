@@ -19,6 +19,7 @@ const smooth = THREE.MathUtils.smootherstep;
 const poolCenter = vec([40,24,37]);
 const podiumCenter = vec([0,8,32]);
 const terrainHeight = (x,z) => landscape?.terrain?.heightAt(x,z) ?? landscapeHeight(x,z);
+let neighbourhoodLayer;
 const closeViews = new Set(['skyGarden','ecoGarden','pool']);
 const view = {
   overview: [[-173, 116, 297], [0, 85, 8]],
@@ -129,14 +130,15 @@ function projection() {
   camera.fov = mobile() ? 52 : 43;
   camera.clearViewOffset();
   // Leave space beside the model for the description or the desktop selection sheet.
-  const x = mobile()
+  const neighbourhoodSheet=section==='neighbourhood'&&w<=900;
+  const x = mobile()||neighbourhoodSheet
     ? 0
     : section === 'overview'
       ? -0.155 * w
       : document.querySelector('#estatePanel').hidden
         ? 0
         : -0.125 * w;
-  const y = mobile()
+  const y = mobile()||neighbourhoodSheet
     ? section === 'overview'
       ? 0.13 * h
       : document.querySelector('#estatePanel').hidden
@@ -524,6 +526,11 @@ export function setSection(value, amenity = '') {
 }
 function bindInteractions() {
   const canvas = renderer.domElement;
+  const interruptNeighbourhood=()=>{
+    if(section==='neighbourhood'&&flight)cancelFlight();
+  };
+  canvas.addEventListener('pointerdown',interruptNeighbourhood,{capture:true});
+  canvas.addEventListener('wheel',interruptNeighbourhood,{capture:true,passive:true});
   canvas.tabIndex = 0;
   canvas.setAttribute(
     'aria-label',
@@ -597,7 +604,7 @@ function bindInteractions() {
 const clearance = new THREE.Vector3();
 function guardCamera() {
   const p = camera.position;
-  const minimum=terrainHeight(p.x,p.z)+1.5;
+  const minimum=(section==='neighbourhood'&&landscape?.heightAt ? landscape.heightAt(p.x,p.z) : terrainHeight(p.x,p.z))+1.5;
   if (p.y < minimum) p.y = minimum;
   if(section==='amenities'||closeViews.has(cameraKey))return;
   if (p.y > 185 || Math.abs(p.x) > 48 || Math.abs(p.z) > 57) return;
@@ -792,6 +799,7 @@ function draw(now) {
   updateGeographicCredit();
   camera.updateMatrixWorld();
   updatePins();
+  neighbourhoodLayer?.draw(camera);
   renderer.render(scene, camera);
   if (++renderedFrames === 1) {
     if (!compactGPU() || quality === 'cinematic' || quality === 'high') loadDetailed?.();
@@ -869,6 +877,7 @@ export function activate(value) {
   }
 }
 function dispose() {
+  detachNeighbourhood(neighbourhoodLayer);
   cancelAnimationFrame(frameId);
   removeEventListener('resize', projection);
   document.removeEventListener('visibilitychange', resetFrameClock);
@@ -1021,6 +1030,7 @@ export async function initScene(handlers) {
     renderer.domElement.addEventListener('webglcontextlost', (event) => {
       event.preventDefault();
       ready = false;
+      detachNeighbourhood(neighbourhoodLayer);
       cancelFlight();
       document.querySelector('#estateCanvas').hidden = true;
       callbacks.fallback('3D paused · exterior rendering');
@@ -1055,6 +1065,47 @@ export function getExteriorLandscape() {
   if (!landscape) throw new Error('The exterior landscape is unavailable.');
   return landscape;
 }
+export function resetNeighbourhoodView(){neighbourhoodLayer?.overview();}
+export function neighbourhoodViewpoint() {
+  if(ready)return {position:camera.position.toArray(),target:controls.target.toArray(),key:cameraKey,max:controls.maxDistance,min:controls.minDistance};
+}
+export function restoreNeighbourhoodViewpoint(pose) {
+  if(!pose||!ready)return;
+  cameraKey=pose.key;
+  controls.maxDistance=pose.max;
+  controls.minDistance=pose.min;
+  projection();
+  return fly(pose.position,pose.target,1200);
+}
+export function attachNeighbourhood(factory) {
+  if(!ready||!landscape)return null;
+  detachNeighbourhood(neighbourhoodLayer);
+  neighbourhoodLayer=factory({
+    scene, host:document.querySelector('#estateScene'),regionReady:landscape.regionReady,
+    ground:(x,z)=>landscape.heightAt(x,z),
+    invalidate:()=>{drawPending=true;},
+    fly:([x,z],height)=>{
+      if(section!=='neighbourhood')return;
+      const y=landscape.heightAt(x,z);
+      cameraKey='neighbourhood';
+      controls.maxDistance=16000;
+      controls.minDistance=60;
+      projection();
+      const framedHeight=Math.min(height,14000);
+      return fly([x-framedHeight*.29,y+framedHeight,z+framedHeight*.43],[x,y,z],1350);
+    },
+  });
+  drawPending=true;
+  return neighbourhoodLayer;
+}
+export function detachNeighbourhood(layer) {
+  if(layer&&neighbourhoodLayer===layer){
+    layer.destroy();
+    neighbourhoodLayer=null;
+    drawPending=true;
+  }
+}
+
 export function authorView(position, target, eyeLevel=false, centered=false) {
   cameraKey = centered ? 'comparison' : 'authored';
   projection();
@@ -1094,6 +1145,7 @@ export function sceneMetrics() {
     floor: level, renderedFrames, cameraUpdates, motion:flight?.orbit ? (flight.paused ? 'paused' : 'orbit') : flight ? 'transition' : 'manual', mood, solarDirection:sun.position.clone().sub(sun.target.position).normalize().toArray(),
     wing,
     landscape: landscape?.stats(),
+    ...(neighbourhoodLayer?{neighbourhood:neighbourhoodLayer.metrics()}:{}),
 
   };
 }

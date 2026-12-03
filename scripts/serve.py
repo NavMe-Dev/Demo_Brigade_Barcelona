@@ -5,6 +5,7 @@ from pathlib import Path
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlsplit
 from functools import partial
+from neighbourhood_api import dispatch
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = '/data/arcgis-runtime.json'
@@ -24,10 +25,18 @@ def settings():
     return {'arcgisImageryEnabled': bool(token), 'arcgisApiKey': token}
 
 class Handler(SimpleHTTPRequestHandler):
+    def do_POST(self):
+        if not dispatch(self, "POST"):
+            self.send_error(404)
+
     def do_GET(self):
+        if dispatch(self, "GET"):
+            return
         if urlsplit(self.path).path != CONFIG:
             return super().do_GET()
-        payload = json.dumps(settings()).encode()
+        built_config = Path(self.directory) / CONFIG.lstrip("/")
+        configured = settings() if Path(self.directory).resolve() == ROOT / "dist" else json.loads(built_config.read_text())
+        payload = json.dumps(configured).encode()
         self.send_response(200)
         self.send_header('Content-Type', 'application/json; charset=utf-8')
         self.send_header('Cache-Control', 'no-store')
@@ -38,8 +47,10 @@ class Handler(SimpleHTTPRequestHandler):
 if __name__ == '__main__':
     import argparse
     parser = argparse.ArgumentParser()
-    parser.add_argument('--port', type=int, default=5173)
+    parser.add_argument('--port', type=int, default=int(os.getenv('PORT', '5173')))
+    parser.add_argument('--host', default='127.0.0.1')
+    parser.add_argument('--directory', default=str(ROOT / 'dist'))
     args = parser.parse_args()
-    httpd = ThreadingHTTPServer(('127.0.0.1', args.port), partial(Handler, directory=str(ROOT / 'dist')))
+    httpd = ThreadingHTTPServer((args.host, args.port), partial(Handler, directory=args.directory))
     print('Brigade Barcelona at http://127.0.0.1:%d/experience/' % httpd.server_port, flush=True)
     httpd.serve_forever()

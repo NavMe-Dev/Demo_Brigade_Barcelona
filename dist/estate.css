@@ -1035,3 +1035,120 @@ body.exploring .scene-footer { bottom: 33px; }
   .map-credits-control { bottom: 2px; left: 8px; font-size: 10px; gap: 8px; }
   .map-credits-dialog { padding: 22px; }
 }
+
+/* These styles apply only to the shared estate panel and overlay in Neighbourhood mode. */
+body[data-section=neighbourhood] #estatePanel:not(.layout-info){max-height:calc(100dvh - 205px)}
+body[data-section=neighbourhood] #estatePanel .panel-top h2{margin-bottom:6px}
+body[data-section=neighbourhood] #estatePanel details{border:1px solid #dbcfc0;border-radius:6px;padding:8px;margin:6px 0}
+body[data-section=neighbourhood] #estatePanel summary{color:#623139;cursor:pointer;font-weight:650}
+body[data-section=neighbourhood] #estatePanel label{display:flex;align-items:center;gap:.45rem;margin:5px 0;color:#48332d}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]{accent-color:#773744;width:1rem;height:1rem;min-width:1rem;margin:0;padding:0;flex:none}
+body[data-section=neighbourhood] .neighbourhood-filters select{width:auto;min-width:5rem;padding:5px 9px}
+body[data-section=neighbourhood] #estatePanel input[type=search]{min-width:0;width:100%;background:#fffaf2;color:#49322c;border:1px solid #cbb6a0;border-radius:4px;padding:7px}
+.neighbourhood-panel-tools,.neighbourhood-ring-options{display:flex;align-items:center;flex-wrap:wrap;gap:5px}
+.neighbourhood-panel-tools h3{flex:1;margin:0}
+.neighbourhood-panel-tools .estate-action,.neighbourhood-filters>.estate-action{width:auto}
+.neighbourhood-sheet-size{display:none}
+.neighbourhood-filters{margin:8px 0}
+.neighbourhood-filters label:first-child:has(input[type=search]){display:grid!important}
+.neighbourhood-subcategories{padding-left:8px}
+.neighbourhood-results h3,.neighbourhood-destination h3{font-family:Georgia,serif;color:#53241e}
+.neighbourhood-result{display:block;width:100%;text-align:left;padding:7px;border:1px solid #dbcfc0;border-radius:5px;margin:4px 0;background:#fffaf2;color:#53241e}
+.neighbourhood-result[aria-pressed=true]{color:white;background:#733744}
+.neighbourhood-destination{border:1px solid #dbcfc0;border-radius:6px;padding:9px;margin:8px 0}
+.neighbourhood-destination img{width:100%;max-height:170px;object-fit:cover;border-radius:5px}
+.neighbourhood-markers{position:absolute;inset:0;pointer-events:none}
+.neighbourhood-markers>button{position:absolute;transform:translate(-50%,-50%);pointer-events:auto;border:2px solid #fff4e2;border-radius:999px;min-width:32px;min-height:32px;padding:3px 6px;background:var(--poi);color:white;font:700 13px system-ui;box-shadow:0 2px 8px #33201785;white-space:nowrap}
+.neighbourhood-markers>button:hover,.neighbourhood-markers>button:focus-visible,.neighbourhood-markers>button.selected{z-index:1;outline:2px solid #d8a45d;outline-offset:2px}
+@media(max-width:900px){
+ body[data-section=neighbourhood] #estatePanel:not(.layout-info){left:10px;right:10px;bottom:86px;top:auto;width:auto;max-height:34dvh}
+ body[data-section=neighbourhood] #estatePanel[data-neighbourhood-sheet=expanded]:not(.layout-info){max-height:66dvh}
+ .neighbourhood-sheet-size{display:inline-flex}
+ .neighbourhood-markers>button{min-width:38px;min-height:38px}
+}
+
+.neighbourhood-home{border:1px solid #8c6267;border-radius:5px;background:#faf6ec;color:#63343c;padding:6px 10px;font:600 13px system-ui;cursor:pointer}
+.neighbourhood-home:hover{background:#f1e6da}
+.neighbourhood-close{border:1px solid #cdbeb0;border-radius:50%;background:transparent;color:#63343c;width:28px;height:28px;font-size:21px;line-height:1;cursor:pointer;flex:none}
+.neighbourhood-destination .neighbourhood-panel-tools{justify-content:space-between}
+body[data-section=neighbourhood] #estatePanel:not(.layout-info){background:#f5f0e6;border:1px solid #e1d5c6;box-shadow:0 18px 45px #281b1838;padding:20px 22px}
+body[data-section=neighbourhood] #estatePanel .panel-top h2{font-size:30px;line-height:1.1;letter-spacing:-.035em;margin:4px 0 13px}
+body[data-section=neighbourhood] #estatePanel .panel-top{margin-bottom:2px}
+body[data-section=neighbourhood] #estatePanelContent>.panel-copy{font-size:14px;line-height:1.5;color:#696058;margin:0 0 5px}
+body[data-section=neighbourhood] #estatePanelContent>.panel-note{font-size:12px;color:#877a6d;margin:5px 0 18px}
+body[data-section=neighbourhood] .neighbourhood-panel-tools:has(.neighbourhood-home){margin:0 0 5px}
+body[data-section=neighbourhood] .neighbourhood-home{border:0;background:transparent;padding:0;color:#783940;font-size:13px;font-weight:600}
+body[data-section=neighbourhood] .neighbourhood-home:hover{text-decoration:underline;background:transparent}
+body[data-section=neighbourhood] .neighbourhood-filters{margin:0 0 17px;border-top:1px solid #d8cbb9;padding-top:18px}
+body[data-section=neighbourhood] .neighbourhood-filters label:first-child:has(input[type=search]){font-size:0;margin:0}
+body[data-section=neighbourhood] #estatePanel input[type=search]{height:41px;border:1px solid #d7c8b5;border-radius:8px;background:#f7f2e9;padding:0 13px;font-size:13px;font-weight:400}
+body[data-section=neighbourhood] #estatePanel input[type=search]::placeholder{color:#968a7d;opacity:1}
+body[data-section=neighbourhood] .neighbourhood-section-label{font:600 13px system-ui;color:#72353a;margin:0 0 10px}
+body[data-section=neighbourhood] .neighbourhood-categories{display:grid;gap:8px;margin:0 0 20px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details{padding:0;margin:0;border:1px solid #d9cdbd;border-radius:8px;background:#f8f3ea;overflow:hidden}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories summary{list-style:none;display:flex;align-items:center;min-height:43px;padding:10px 12px;color:#6b353b;font:500 13px/1.35 system-ui}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories summary::-webkit-details-marker{display:none}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories summary:after{content:'⌄';margin-left:auto;font-size:18px;color:#8b7064;line-height:1}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details[open] summary:after{transform:rotate(180deg)}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details>label,body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories{padding:0 12px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories{padding-bottom:10px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories label{min-height:29px;font-size:12px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details>label{font-size:12px}
+body[data-section=neighbourhood] #estatePanelContent>label:has(.neighbourhood-radius-buttons){display:block;font-size:13px;font-weight:600;color:#72353a;margin:0 0 12px}
+body[data-section=neighbourhood] .neighbourhood-filters select{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+body[data-section=neighbourhood] .neighbourhood-radius-buttons{display:flex;gap:4px;margin-top:10px}
+body[data-section=neighbourhood] .neighbourhood-radius-button{flex:1;min-width:0;border:1px solid #d6c7b5;border-radius:14px;background:#faf7f0;color:#713840;padding:8px 2px;font:500 12px system-ui;cursor:pointer}
+body[data-section=neighbourhood] .neighbourhood-radius-button[aria-pressed=true]{background:#71343b;color:#fff;border-color:#71343b}
+body[data-section=neighbourhood] #estatePanel details:not(.neighbourhood-categories details){border-color:#ded2c2;border-radius:8px;background:#f8f3eb;margin:8px 0}
+body[data-section=neighbourhood] #estatePanelContent>.estate-action{background:transparent;color:#783940;border:1px solid #cdb9a8;border-radius:6px;padding:7px 10px;font-size:12px}
+body[data-section=neighbourhood] .neighbourhood-results h3{font-size:20px;margin:19px 0 8px}
+@media(max-width:900px){body[data-section=neighbourhood] #estatePanel:not(.layout-info){padding:16px 18px}body[data-section=neighbourhood] #estatePanel .panel-top h2{font-size:25px}}
+/* Neighbourhood-only refinements */
+body[data-section=neighbourhood] .neighbourhood-home{display:inline-flex;align-items:center;gap:8px;border:1px solid #d5c4b2;border-radius:999px;background:#fbf7ef;padding:8px 13px;color:#68343b;box-shadow:0 2px 5px #3b21180d;font-size:12px;line-height:1}
+body[data-section=neighbourhood] .neighbourhood-home:before{content:'⌂';display:grid;place-items:center;width:19px;height:19px;border-radius:50%;background:#efe2d4;color:#68343b;font-size:17px;line-height:1}
+body[data-section=neighbourhood] .neighbourhood-home:hover{background:#f0e5d9;text-decoration:none;border-color:#b99689}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details>label,body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories{padding-left:13px;padding-right:13px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-categories details>label,body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories label{display:flex;align-items:center;gap:10px;min-height:32px;margin:2px 0;font-size:12px;font-weight:500;line-height:1.3}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories{display:grid;gap:1px;padding-bottom:12px}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]{appearance:none;-webkit-appearance:none;width:16px;height:16px;min-width:16px;border:1px solid #b9a997;border-radius:4px;background:#fffaf3;position:relative;cursor:pointer}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]:checked{background:#743840;border-color:#743840}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]:checked:after{content:'✓';position:absolute;left:2px;top:-2px;color:white;font-size:13px;font-weight:700}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]:focus-visible{outline:2px solid #985b60;outline-offset:2px}
+body[data-section=neighbourhood] #estatePanelContent>label:has(.neighbourhood-radius-buttons){margin-top:2px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;row-gap:4px}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories label{min-width:0;margin:0;min-height:32px;gap:7px}
+body[data-section=neighbourhood] #estatePanel input[type=checkbox]{box-sizing:border-box;width:16px;min-width:16px;max-width:16px;height:16px;min-height:16px;max-height:16px;padding:0;margin:0;align-self:center;flex:0 0 16px;vertical-align:middle}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-dropdown{margin:0 0 16px;padding:0;border:1px solid #d9cdbd;border-radius:8px;background:#f8f3ea}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-dropdown>summary{list-style:none;display:flex;align-items:center;min-height:43px;padding:10px 13px;font:500 13px system-ui;color:#68343b;cursor:pointer}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-dropdown>summary::-webkit-details-marker{display:none}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-dropdown>summary:after{content:'⌄';margin-left:auto;font-size:19px;line-height:1}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-dropdown[open]>summary:after{transform:rotate(180deg)}
+body[data-section=neighbourhood] .neighbourhood-category-menu{max-height:min(48dvh,380px);overflow-y:auto;overscroll-behavior:contain;padding:6px 8px 9px;border-top:1px solid #e1d6c8;touch-action:pan-y}
+body[data-section=neighbourhood] .neighbourhood-categories{display:block;margin:0}
+body[data-section=neighbourhood] .neighbourhood-category-group+.neighbourhood-category-group{border-top:1px solid #e6dccf}
+body[data-section=neighbourhood] .neighbourhood-category-row{display:flex;align-items:center;gap:5px;min-height:38px}
+body[data-section=neighbourhood] .neighbourhood-category-row>input{margin-left:6px}
+body[data-section=neighbourhood] .neighbourhood-category-expand{display:flex;align-items:center;gap:5px;flex:1;min-width:0;padding:7px 5px;border:0;background:transparent;text-align:left;color:#68343b;font:500 12px/1.3 system-ui}
+body[data-section=neighbourhood] .neighbourhood-category-expand>span:first-child{flex:1}
+body[data-section=neighbourhood] .neighbourhood-category-count{color:#8e7c6b;font-size:11px}
+body[data-section=neighbourhood] .neighbourhood-chevron{font-size:16px;transition:transform .16s}
+body[data-section=neighbourhood] .neighbourhood-category-expand[aria-expanded=true] .neighbourhood-chevron{transform:rotate(180deg)}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-category-menu .neighbourhood-subcategories{padding-left:28px;padding-right:4px;padding-bottom:8px}
+body[data-section=neighbourhood] .neighbourhood-clear-categories{display:block;margin:1px 2px 5px auto;border:0;background:transparent;color:#743840;font:600 12px system-ui;text-decoration:underline;padding:4px}
+body[data-section=neighbourhood] .neighbourhood-clear-categories[hidden],body[data-section=neighbourhood] #estatePanel .neighbourhood-subcategories[hidden]{display:none!important}
+@media(max-width:900px){body[data-section=neighbourhood] .neighbourhood-category-menu{max-height:min(33dvh,300px)}body[data-section=neighbourhood] .neighbourhood-category-row{min-height:44px}}
+body[data-section=neighbourhood] .neighbourhood-filters>label:has(.neighbourhood-radius-buttons){display:block!important;width:100%;font-size:13px;font-weight:600;color:#72353a;line-height:1.25}
+body[data-section=neighbourhood] .neighbourhood-radius-buttons{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;width:100%;margin-top:9px}
+body[data-section=neighbourhood] .neighbourhood-radius-button{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:36px;padding:5px 0;border-radius:18px;font-size:11px;white-space:nowrap;line-height:1}
+body[data-section=neighbourhood] .neighbourhood-results h3{font:600 13px/1.3 system-ui;color:#72353a;margin:19px 0 8px}
+body[data-section=neighbourhood] .neighbourhood-results .neighbourhood-result{font:500 12px/1.35 system-ui;color:#68343b}
+body[data-section=neighbourhood] #estatePanel .neighbourhood-ask>summary{font:600 13px/1.3 system-ui;color:#72353a}
+.neighbourhood-map-popup{position:absolute;z-index:5;box-sizing:border-box;width:min(300px,calc(100vw - 24px));max-height:min(50dvh,390px);pointer-events:auto;background:#fbf7ef;border:1px solid #d8c8b6;border-radius:12px;box-shadow:0 12px 34px #21171066;color:#4c3b35}
+.neighbourhood-map-popup:after{content:'';position:absolute;left:var(--pointer-x);bottom:-9px;width:16px;height:16px;background:#fbf7ef;border-right:1px solid #d8c8b6;border-bottom:1px solid #d8c8b6;transform:translateX(-50%) rotate(45deg)}
+.neighbourhood-map-popup.below:after{top:-9px;bottom:auto;border:0;border-left:1px solid #d8c8b6;border-top:1px solid #d8c8b6}
+.neighbourhood-map-popup .neighbourhood-destination{border:0;margin:0;padding:14px 16px;max-height:min(50dvh,390px);overflow-y:auto;overscroll-behavior:contain}
+.neighbourhood-map-popup .neighbourhood-destination h3{font:600 20px/1.15 Georgia,serif;margin:0;color:#53241e}
+.neighbourhood-map-popup .neighbourhood-destination img{max-height:135px}
+.neighbourhood-map-popup .neighbourhood-destination p{margin:8px 0;font-size:12px;line-height:1.4}
+.neighbourhood-map-popup .neighbourhood-close{width:30px;height:30px}
+@media(max-width:900px){.neighbourhood-map-popup{width:min(260px,calc(100vw - 24px));max-height:min(34dvh,280px)}.neighbourhood-map-popup .neighbourhood-destination{padding:11px 13px;max-height:min(34dvh,280px)}.neighbourhood-map-popup .neighbourhood-destination h3{font-size:17px}}

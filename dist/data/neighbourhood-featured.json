@@ -1,0 +1,23 @@
+{
+  "osm:way/626348183": {
+    "featured": true,
+    "label": "Weekend Discovery",
+    "description": "An HMDA park by Osman Sagar, also known as Gandipet Lake.",
+    "residentValue": "A nearby option for spending time outdoors."
+  },
+  "osm:way/254295845": {
+    "featured": true,
+    "label": "Daily Essentials",
+    "description": "A mapped hospital in the Gachibowli area.",
+    "residentValue": "A healthcare destination to consider when planning everyday access."
+  },
+  "osm:node/7052069775": {
+    "featured": true,
+    "label": "Connectivity Hub",
+    "description": "A Hyderabad Metro station on the Blue Line.",
+    "residentValue": "A starting point for planning a journey on the metro network.",
+    "image": "../neighbourhood/raidurg.jpg",
+    "imageCredit": "Syced · CC0 1.0 · Wikimedia Commons",
+    "imageSource": "https://commons.wikimedia.org/wiki/File:Synchrony_Raidurg_metro_station_(72999).jpg"
+  }
+}
