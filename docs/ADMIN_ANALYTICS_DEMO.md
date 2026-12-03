@@ -9,7 +9,7 @@ Open `/admin` on the existing local or hosted site. The supplied demonstration e
 - Source, country, tower, floor, configuration, lead search, status, sort, and pagination controls. Lead status edits remain in this browser's `localStorage`.
 - CSV files for seven reports; the executive report also has a print layout that can be saved as PDF from the browser.
 - Responsive navigation and direct-loadable static route files. The dashboard loads its mock-data module and project catalogue only after demo sign-in. The public property bundle does not import admin code.
-- The sign-in panel uses existing Brigade Barcelona architectural imagery with an illustrative analytics motif. It does not start the buyer property viewer, map, terrain or Esri imagery.
+- The sign-in panel uses existing Brigade Barcelona architectural imagery . It does not start the buyer property viewer, map, terrain or Esri imagery.
 
 The mock layer uses the project's 13 apartment layout IDs, actual brochure configurations and towers, amenity catalogue names, and the existing six neighbourhood categories and destination names. It adds no prices. The simulation has no database, visitor tracking, external authentication, paid service, or external analytics requests.
 
